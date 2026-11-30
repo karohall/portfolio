@@ -63,7 +63,7 @@
 
     <div class="content-block reveal">
       <p class="content-label">Overview</p>
-      <p>This assessment applied quantitative analytics to Gymgrossisten, one of the largest sports nutrition retailers in the Nordic market. The goal was to get past the top-line numbers and find UX insights in the behavioral data: to understand not just what users were doing, but why, and what design decisions were driving it.</p>
+      <p>As part of the Data Analytics course at Hyper Island, this assessment applied quantitative analytics to Gymgrossisten, one of the largest sports nutrition retailers in the Nordic market. The goal was to get past the top-line numbers and find UX insights in the behavioral data: to understand not just what users were doing, but why, and what design decisions were driving it.</p>
       <p>Three friction points emerge from bounce rate analysis, engagement time data and path exploration. Each finding pairs a data signal with a reading of the behavior behind it and a recommendation for what to change.</p>
       <p style="font-size:13px;opacity:0.5;margin-top:16px;">Specific analytics figures are withheld under a confidentiality agreement with the client.</p>
     </div>
@@ -85,7 +85,7 @@
               <li>Delay the membership popup until after 30 seconds on site or first scroll.</li>
             </ul>
           </div>
-          <img src="/images/dataanalytics/gg1-recommendation.png" alt="Gymgrossisten homepage redesign recommendation — cleaner hierarchy, delayed popup" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/dataanalytics/gg1-recommendation.png" alt="Gymgrossisten homepage redesign recommendation — cleaner hierarchy, delayed popup" class="finding-img" style="width:100%;display:block;border-radius:2px;">
         </div>
       </div>
 
@@ -99,20 +99,22 @@
             <p><strong>Insight</strong><br>The aggressive discount-first visual language (red "UPP TILL 20%" badge overlays, generic "Klicka här" CTAs) signals cheap and bargain-oriented rather than performance and quality. Users who identify as serious athletes or body-conscious consumers may disengage because the aesthetic doesn't match their self-image.</p>
             <p><strong>Recommendation</strong><br>Replace overlaid discount badge graphics with more integrated visual treatment, such as subtle percentage callouts within product cards. Replace "Klicka här" with specific CTAs like "Se proteinpulver" or "Utforska kollektionen".</p>
           </div>
-          <img src="/images/dataanalytics/gg2-recommendation.png" alt="Gymgrossisten protein powder page redesign recommendation — integrated discount treatment, specific CTAs" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/dataanalytics/gg2-recommendation.png" alt="Gymgrossisten protein powder page redesign recommendation — integrated discount treatment, specific CTAs" class="finding-img" style="width:100%;display:block;border-radius:2px;">
         </div>
       </div>
 
       <div style="border-left:2px solid var(--blue);padding-left:clamp(20px,3vw,40px);">
         <p style="font-size:12px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Finding 03: Path exploration</p>
         <h2 style="font-size:clamp(18px,2.2vw,24px);margin-bottom:20px;">Where do I go? How do I get there?</h2>
-        <div class="content-block" style="margin-bottom:clamp(20px,3vw,32px);">
-          <p><strong>Object</strong><br>Path exploration of gymgrossisten.com</p>
-          <p><strong>Data</strong><br>A large volume of sessions start at the homepage, but only a small fraction reach checkout. /search is a top step-2 destination, meaning users are defaulting to search because the navigation isn't surfacing what they need.</p>
-          <p><strong>Insight</strong><br>Users are landing on the homepage without finding a clear route to purchase. The site doesn't guide them: it waits for them to figure it out themselves.</p>
-          <p><strong>Recommendation</strong><br>Add goal-oriented CTAs on the homepage ("Bygg muskler", "Gå ner i vikt", "Öka prestation") that route users directly to relevant category pages and reduce the need to use search as a navigation fallback.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;">
+          <div class="content-block" style="margin-bottom:0;">
+            <p><strong>Object</strong><br>Path exploration of gymgrossisten.com</p>
+            <p><strong>Data</strong><br>A large volume of sessions start at the homepage, but only a small fraction reach checkout. /search is a top step-2 destination, meaning users are defaulting to search because the navigation isn't surfacing what they need.</p>
+            <p><strong>Insight</strong><br>Users are landing on the homepage without finding a clear route to purchase. The site doesn't guide them: it waits for them to figure it out themselves.</p>
+            <p><strong>Recommendation</strong><br>Add goal-oriented CTAs on the homepage ("Bygg muskler", "Gå ner i vikt", "Öka prestation") that route users directly to relevant category pages and reduce the need to use search as a navigation fallback.</p>
+          </div>
+          <img src="/images/dataanalytics/gg4-restructured.png" alt="Gymgrossisten homepage restructured with goal-oriented CTAs" class="finding-img" style="width:100%;display:block;border-radius:2px;">
         </div>
-        <img src="/images/dataanalytics/gg4-restructured.png" alt="Gymgrossisten homepage restructured with goal-oriented CTAs" style="width:100%;display:block;border-radius:2px;margin-top:clamp(16px,2vw,24px);">
       </div>
 
 
@@ -132,10 +134,10 @@
 
     <div class="content-block reveal">
       <p class="content-label">Reflection</p>
-      <h2>What I'd do differently</h2>
+      <h2>The qualities of quantitative</h2>
       <p>The analysis was entirely quantitative: GA4 data, heatmaps, session recordings, path exploration. That's strong for identifying where the problem is. It's weaker on why. Finding 02 (the protein powder category bounce) makes a behavioural interpretation, that the discount-first aesthetic mismatches how serious athletes see themselves, but that's a hypothesis built from observation, not from asking anyone. A short round of user interviews with 5–8 Gymgrossisten customers would either confirm it or surface a completely different explanation.</p>
       <p>The same applies to Finding 03 (path exploration). The recommendation to add goal-oriented CTAs ("Bygg muskler", "Gå ner i vikt") is grounded in the data showing users default to search, but the specific labels came from my own reasoning, not from hearing how customers actually describe their goals. That's worth testing before building.</p>
-      <p>What I learned about myself: I find it easier to think clearly about data when I pair the signal with a user story, giving the number a person behind it. The findings where I had a session recording or a heatmap to work from were the ones where I felt most confident in the interpretation. Pure metrics without behavioral context leave me asking "so what?" I want to get better at making that instinct explicit when I frame analysis for teams.</p>
+      <p>I find it easier to think clearly about data when I pair the signal with a user story, giving the number a person behind it. The findings where I had a session recording or a heatmap to work from were the ones where I felt most confident in the interpretation.</p>
     </div>
 
   </div>
@@ -151,5 +153,26 @@
   </footer>
 
   <script src="/ripple.js"></script>
+  <style>
+    .finding-img { cursor: zoom-in; transition: opacity 0.15s; }
+    .finding-img:hover { opacity: 0.85; }
+    #lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; padding:24px; cursor:zoom-out; }
+    #lightbox.open { display:flex; }
+    #lightbox img { max-width:90vw; max-height:90vh; object-fit:contain; border-radius:4px; box-shadow:0 8px 48px rgba(0,0,0,0.6); }
+  </style>
+  <div id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.finding-img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  </script>
 </body>
 </html>
