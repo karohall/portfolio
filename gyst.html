@@ -48,7 +48,6 @@
     <p class="project-category reveal">UX / UI Design — 2026</p>
     <h1 class="reveal reveal-d1">GYST</h1>
     <p class="project-tagline reveal reveal-d2">How do you design an AI analytics tool that makes a million-dollar content creator feel smart, not stupid?</p>
-    <p class="reveal reveal-d2" style="font-size:clamp(14px,1.4vw,16px);opacity:0.65;margin-top:-8px;">Solo project · Hyper Island UX/UI Design course · 2026 · My role: UX research, persona development, UI design, prototype</p>
     <div class="project-meta reveal reveal-d3">
       <div class="meta-item">
         <span class="meta-label">Role</span>
@@ -108,9 +107,30 @@
       </div>
     </div>
 
-    <div class="project-diagram reveal">
-      <img src="/images/gyst/1.png" alt="GYST AS-IS user journey map showing friction points in onboarding">
+    <div class="project-img-grid reveal">
+      <img src="/images/gyst/1.png" alt="GYST AS-IS user journey map showing friction points in onboarding" class="lightbox-trigger" style="cursor:zoom-in;">
+      <img src="/images/gyst/2.png" alt="GYST TO-BE storyboard showing redesigned onboarding narrative" class="lightbox-trigger" style="cursor:zoom-in;">
     </div>
+
+    <div id="lightbox-gyst" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:1000;align-items:center;justify-content:center;cursor:zoom-out;" onclick="this.style.display='none'">
+      <img id="lightbox-gyst-img" src="" alt="" style="max-width:92vw;max-height:92vh;object-fit:contain;border-radius:2px;">
+    </div>
+    <script>
+      document.querySelectorAll('.lightbox-trigger').forEach(img => {
+        img.addEventListener('click', () => {
+          const lb = document.getElementById('lightbox-gyst');
+          document.getElementById('lightbox-gyst-img').src = img.src;
+          document.getElementById('lightbox-gyst-img').alt = img.alt;
+          lb.style.display = 'flex';
+        });
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          const lb = document.getElementById('lightbox-gyst');
+          if (lb) lb.style.display = 'none';
+        }
+      });
+    </script>
 
     <div class="content-block reveal">
       <p class="content-label">From Insight to Design</p>
@@ -123,10 +143,6 @@
       Decision: split setup into three stages so the commitment scales with the value already delivered. Stage 1 connects platforms (immediate data). Stage 2 runs five skippable questions (Jess teaches GYST about her priorities). Stage 3 delivers a meaningful overview built from her actual numbers.</p>
       <p><strong>Insight: data-averse users disengage when they can't see the endpoint.</strong><br>
       Decision: map the AS-IS journey explicitly to find every moment of doubt — then design the TO-BE as a storyboard, so the emotional arc of the experience was designed before the screens were.</p>
-    </div>
-
-    <div class="project-diagram reveal">
-      <img src="/images/gyst/2.png" alt="GYST TO-BE storyboard showing redesigned onboarding narrative">
     </div>
 
     <div class="content-block reveal">
