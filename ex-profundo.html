@@ -1,0 +1,318 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASS2ROID: Ex Profundo | Karolina Hallencreutz</title>
+  <meta name="description" content="A browser game about digging deep into Korova Rock, getting stronger on Milk+ and risking your sanity for the secrets in the strata. Solo design and development.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://karohall.com/ex-profundo">
+  <meta property="og:title" content="ASS2ROID: Ex Profundo | Karolina Hallencreutz">
+  <meta property="og:description" content="A browser game about digging deep into Korova Rock, getting stronger on Milk+ and risking your sanity for the secrets in the strata.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="canonical" href="https://karohall.com/ex-profundo">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Share+Tech&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/project.css">
+</head>
+<body>
+
+  <canvas id="globalRipple"></canvas>
+
+  <nav>
+    <a href="/" class="nav-name">Karolina Hallencreutz</a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#portfolio">Portfolio</a>
+      <a href="/#story">Story</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="/">&larr; Home</a>
+    <span class="sep">/</span>
+    <a href="/#portfolio">Portfolio</a>
+    <span class="sep">/</span>
+    <span class="current">ASS2ROID: Ex Profundo</span>
+  </div>
+
+  <div class="project-hero">
+    <p class="project-category reveal">Game Design &amp; Development, 2026</p>
+    <h1 class="reveal reveal-d1">ASS2ROID: Ex Profundo</h1>
+    <p class="project-tagline reveal reveal-d2">A browser game about digging deep into Korova Rock, getting stronger on Milk+ and risking your sanity for the secrets in the strata.</p>
+    <div class="project-meta reveal reveal-d3">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">Solo Designer &amp; Developer: concept, game design, interface design, writing, audio direction</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Built with</span>
+        <span class="meta-value">Plain JavaScript and Canvas, one HTML file, ~3,500 lines, no framework or engine. Coded with Claude Code.</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Platform</span>
+        <span class="meta-value">itch.io, playable in the browser</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-value">Prototype 4, playtest-ready</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Year</span>
+        <span class="meta-value">2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-content">
+
+    <div class="content-grid reveal" style="align-items:start;margin-bottom:clamp(40px,6vw,72px);">
+      <img src="/images/ex-profundo/title-screen.png" alt="ASS2ROID: Ex Profundo — title screen, Prototype 4" style="width:100%;border-radius:2px;">
+      <img src="/images/ex-profundo/cockpit-gameplay.png" alt="ASS2ROID: Ex Profundo — cockpit interface during play" style="width:100%;border-radius:2px;">
+    </div>
+
+    <div class="content-block reveal">
+      <p class="content-label">Overview</p>
+      <h2>You're a prospector on a small, absurd mining asteroid.</h2>
+      <p>You dig down through four layers of Korova Rock toward the redacted Core. On the way you mix and drink Milk+, a fictional protein shake, to get stronger. Drink carefully and you're fine. Drink too fast and you tip into altered states: a danger, and the only way to reach the rarest finds. A full run takes about 14 minutes.</p>
+      <p>Ex Profundo is a solo game project built on the ASS2ROID universe, the same fictional mining asteroid that generated a cinematic trailer, an ad campaign and a guidebook for the Borderland festival. The tone is that of the Korova Rock Tourist Guide: dry, official and completely serious about absurd things. In the game's own words: crude and kitsch, smart and derp, stylish and hilarious.</p>
+      <p>Started 20 October 2026. Four prototypes in about six weeks, around 450 commits.</p>
+    </div>
+
+    <div class="reveal" style="display:grid;gap:clamp(32px,5vw,64px);margin-top:clamp(56px,8vw,96px);margin-bottom:clamp(56px,8vw,96px);">
+
+      <div style="border-left:2px solid var(--blue);padding-left:clamp(20px,3vw,40px);">
+        <p style="font-size:12px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">The core loop</p>
+        <h2 style="font-size:clamp(18px,2.2vw,24px);margin-bottom:20px;">Music first. Nothing on Korova Rock runs without a soundtrack.</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;">
+          <div class="content-block" style="margin-bottom:0;">
+            <p>The drill only works while the radio plays. The first thing a new player learns is to press R and tune in.</p>
+            <p>The loop from there: dig, collect ingredients, mix Milk+, drink, get stronger, break through harder rock, dig deeper.</p>
+            <p>Digging happens on a tile grid with the arrow keys. Each layer's crust needs a certain digging power to break, so you have to drink to go down. The game can't be lost. A broken drill takes the radio with it, leaving only a battery-powered tape, and you switch to a slower pickaxe. The stakes are in what you find and how well you dig, never in losing the run.</p>
+          </div>
+          <div class="content-block" style="margin-bottom:0;">
+            <p><strong>Milk+ comes in four drinks</strong>, mixed from ingredients found in the rock.</p>
+            <ul>
+              <li><strong>Strength:</strong> dig harder</li>
+              <li><strong>Calm:</strong> settle</li>
+              <li><strong>Stamina:</strong> everything in your system lasts longer</li>
+              <li><strong>Recovery:</strong> mend the drill</li>
+            </ul>
+            <p>You shake a bottle, then drink it.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-left:2px solid var(--blue);padding-left:clamp(20px,3vw,40px);">
+        <p style="font-size:12px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">The dosage meter</p>
+        <h2 style="font-size:clamp(18px,2.2vw,24px);margin-bottom:20px;">Drinking slowly is safe. Quick drinks tip you over.</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;">
+          <div class="content-block" style="margin-bottom:0;">
+            <p>Every drink pushes a balance meter toward Frenzy or Stillness. The push is multiplied by how many drinks you've had in the last 20 seconds: ×1, ×1.5, ×2, ×3. The scale reads: <em>Get out of our sight → Coward → Meh → We see you → Hell yeah.</em></p>
+            <p><strong>Frenzy:</strong> the screen tilts, digging power doubles and the drill rattles samples loose. It also wears the drill down until it breaks.</p>
+            <p><strong>Stillness:</strong> everything slows, the colours drain to violet and the drill is so precise that every find comes out twice. Frenzy gets you deep. Stillness makes you rich.</p>
+            <p>Sealed finds in the rock only give way in Frenzy or Stillness. They are artefacts for the Kroeber Foundation's archive, "recovered under conditions the Kroeber Foundation does not endorse."</p>
+          </div>
+          <img src="/images/ex-profundo/cockpit-fieldguide.png" alt="ASS2ROID: Ex Profundo — cockpit at 84m with Field Guide open" style="width:100%;display:block;border-radius:2px;">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="content-block reveal">
+      <p class="content-label">The Strata</p>
+      <h2>Five layers. Each plays differently.</h2>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,2vw,24px);margin-top:clamp(24px,3vw,40px);">
+        <div>
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Layer 01</p>
+          <p><strong>Regolith Prime</strong></p>
+          <p style="font-size:14px;opacity:0.75;">The learning layer.</p>
+        </div>
+        <div>
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Layer 02</p>
+          <p><strong>The Shaker Strata</strong></p>
+          <p style="font-size:14px;opacity:0.75;">Fossil protein shakers that you drink on the spot, contents unknown.</p>
+        </div>
+        <div>
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Layer 03</p>
+          <p><strong>The Chrome Vein</strong></p>
+          <p style="font-size:14px;opacity:0.75;">Blocked by undiggable Näsa™ chrome slabs. The way down becomes a route to find.</p>
+        </div>
+        <div>
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Layer 04</p>
+          <p><strong>The Crack</strong></p>
+          <p style="font-size:14px;opacity:0.75;">Dark and bioluminescent. You only see a few tiles around you, and the Crack Spores glow green.</p>
+        </div>
+        <div>
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Destination</p>
+          <p><strong>The Core</strong></p>
+          <p style="font-size:14px;opacity:0.75;">Not a layer. Breaking through to it is the arrival, and one of two endings.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:clamp(32px,4vw,56px);margin-bottom:clamp(32px,4vw,56px);">
+      <img src="/images/ex-profundo/layers-reference.webp" alt="ASS2ROID: Ex Profundo — four layer materials: Regolith Prime, Shaker Strata, Chrome Vein, The Crack" style="width:100%;display:block;border-radius:2px;">
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;margin-top:clamp(56px,8vw,96px);margin-bottom:clamp(56px,8vw,96px);" class="reveal">
+      <div class="content-block" style="margin-bottom:0;">
+        <p class="content-label">Discovery</p>
+        <h2>The radio teaches you things.</h2>
+        <p>Secret-menu recipes are hidden in songs and graffiti. Finding them is the game inside the game.</p>
+        <p><strong>Candygirl</strong> is chanted in an acid-techno track. Drinking it lets you run up the tunnel for 45 seconds, and in The Crack it turns the cave into a slow, photosensitivity-safe underground rave.</p>
+        <p><strong>Doppio+</strong> is pieced together from Italian graffiti in the rock ("DUO DI WHEY… UNA DI POWDER"), a redacted Field Guide card that fills in one word per clue, and a bar rumour that gives you the key.</p>
+        <p>The Field Guide collects cards for layers, ingredients, artefacts and states, with empty slots marking what's still hidden.</p>
+        <p>The lore is never explained, only overheard. There's no briefing and no narrator. The story of Korova Rock comes in pieces from four voices, each with its own channel and bias: the Kroeber Foundation (dry, museum-like, never endorsing anything), the Belt Authority (official, curt, heavily redacted), the radio (loud, commercial, sincere about the wrong things) and whoever was here before (the secret menu, in pieces).</p>
+      </div>
+      <div class="content-block" style="margin-bottom:0;">
+        <p class="content-label">The Radio</p>
+        <h2>Three stations, each with a gameplay perk.</h2>
+        <ul>
+          <li><strong>The Pump Zone</strong> (80s metal and gym): you dig faster.</li>
+          <li><strong>Disco Gravitas</strong> (Italo and space disco): you shake to the beat, so mixing is quicker.</li>
+          <li><strong>Void FM</strong> (futurepop at the edge of emptiness): a mood, except in The Crack, where it gives night vision.</li>
+        </ul>
+        <p>Näsa Big Space™ ad breaks cut into whatever is playing. Stillness muffles and slows the music. Frenzy speeds it up and roughens it.</p>
+        <p>All songs are original. I wrote the lyrics and the music was generated in Suno. DJ voices were made with ElevenLabs and then switched off: they read as cringe, and the music's own changes carried the mood better.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote reveal">
+      <p>"CONTACT LOST. You let go of the Rock and drifted out into the vast nothingness of space. It was very quiet. It was not unpleasant."</p>
+    </div>
+
+    <div class="content-grid reveal" style="align-items:start;margin-top:clamp(56px,8vw,96px);">
+      <div class="content-block">
+        <p class="content-label">The Drift</p>
+        <h2>A second ending. Drink a Calm while already in Stillness and the shaft lets go.</h2>
+        <p>The prospector drifts out into space for a whole song, Stella's Show. It's a four-minute painted sequence in watercolour: navy-teal washes, wet-in-wet planets, nebulae, auroras, a wormhole and finally a sunrise.</p>
+        <p>There's nothing to do but watch, and steer gently with the arrows. It's sublime, existential and calm: a soft death and an ending of its own. It is signposted but never accidental.</p>
+        <p>It ends: "CONTACT LOST. You let go of the Rock and drifted out into the vast nothingness of space. It was very quiet. It was not unpleasant."</p>
+      </div>
+      <img src="/images/ex-profundo/states-reference.webp" alt="ASS2ROID: Ex Profundo — game states: Frenzy, Stillness, The Crack and The Crack Rave" style="width:100%;display:block;border-radius:2px;">
+    </div>
+
+    <div class="content-block reveal" style="margin-top:clamp(56px,8vw,96px);">
+      <p class="content-label">Interface: Prototype 4</p>
+      <h2>The whole screen is the rover's cockpit. Gunmetal direction.</h2>
+      <p>Neutral cold steel, one glow colour for act now (bioluminescent blue), amber for warnings and guidance. Type is Chakra Petch for titles and numbers, Inter for text, IBM Plex Sans for small print. Nothing under 12 px.</p>
+      <p>One physical language throughout: raised means press, sunken means read; cyan means on, amber means attention. Every number rolls on drums. Labels are backlit, dark when the rover is off and lit during the shift.</p>
+      <p>Instruments are counters behind glass, digging power as pips, the drill as a segmented bar, indicator lamps and aviation-style keys. The dosage meter is a car-style instrument cluster with a weighted needle.</p>
+      <p>Onboarding: panels still to come wait as faint ghost frames, and an amber pulse walks a new player's eye through the first steps one at a time. Every screen shows clearly how to go on and how to get out.</p>
+      <p>The process behind it: a moodboard first, then six whole-screen mockup directions. Gunmetal won. Next came a design system before any real work: type, a 4/8 grid, colour tokens, every component in every state. Only then did I re-skin the real game on its own branch. The design system became the single source of truth, one style per job. When I started deviating from it, the way back was always to check the rule sheet rather than memory.</p>
+    </div>
+
+    <div class="reveal" style="margin-top:clamp(32px,4vw,56px);margin-bottom:clamp(32px,4vw,56px);">
+      <img src="/images/ex-profundo/prospector-sprites.webp" alt="ASS2ROID: Ex Profundo — prospector character design options across all game states" style="width:100%;display:block;border-radius:2px;">
+    </div>
+
+    <div class="content-block reveal" style="margin-top:clamp(56px,8vw,96px);">
+      <p class="content-label">Process</p>
+      <h2>Four prototypes in six weeks.</h2>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:clamp(24px,3vw,40px);">
+        <div>
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Prototype 1 — 20 October</p>
+          <p>Built two versions in one evening: a canvas game with arrow-key digging (P1-A) and a click-based DOM version (P1-B). The playtest settled it immediately. P1-B reduced digging to a button. P1-A, where you move through actual rock, was what held attention. The core feel was there on day one.</p>
+          <p style="font-size:13px;opacity:0.6;margin-top:8px;">Playtest note: "Once mixing clicked, kept going back for more; frenzy drove the loop."</p>
+        </div>
+        <div>
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Prototype 2 — 21–25 October</p>
+          <p>Three layers, the signed balance meter replacing the old frenzy bar, the dose window multiplier, and the first itch.io build. On day 6: three layers, Milk+, Frenzy, Stillness, the Drift, two endings, a radio and a Field Guide. On day 6, 70 commits in.</p>
+          <p>Tiredness was removed the same day it was added: it existed mainly so Stamina had something to do, and it braked the fun part while the dose window already made fast drinking risky. Stamina became a buffer instead, one rule fewer.</p>
+        </div>
+        <div>
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Prototype 3 — 29 October – 15 November</p>
+          <p>Real sound, three stations and two DJs. The Crack in darkness. A secret menu found through graffiti, rumours and a redacted Field Guide card. Fourteen archive finds with photos, researched at an archaeometry conference to understand how real finds are catalogued: catalogue number, measuring tool in the photo, a close-up where there is detail worth seeing.</p>
+          <p>The Drift went from a 30-second grey box to the full four-minute painted sequence, scenes timed to the song's own clock.</p>
+        </div>
+        <div>
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Prototype 4 — 16–26 November</p>
+          <p>Six whole-screen mockup directions. Gunmetal won. A design system before any real work: type, a 4/8 grid, colour tokens, every component in every state. Only then the re-skin on its own branch. A full playtest run measured 14 minutes.</p>
+        </div>
+      </div>
+
+      <p style="margin-top:clamp(32px,4vw,56px);">Each prototype was playtested with a written guide and the findings fed straight back into the design. The interface felt daunting, so I removed text rather than adding it. A secret was never found, so its clues were redesigned. One feature was tried and reverted: a mission log to the left of the shaft. The numbers said yes. The feeling said no.</p>
+
+      <div style="margin-top:clamp(32px,4vw,56px);">
+        <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">Interface directions: six whole-screen mockups before the cockpit re-skin</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/mockup-1-comic.png" alt="UI Mockup 1: comic ink control panel aesthetic" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">1. Comic ink</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/mockup-2-instrument.png" alt="UI Mockup 2a: instrument-grade, Braun hardware aesthetic" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">2a. Instrument-grade</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/mockup-3-identity.png" alt="UI Mockup 3: identity — navy, neon, chamfered frames, closest to final" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">3. Identity (Gunmetal direction)</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(24px,3vw,40px);">
+        <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">Prototype 3 interface vs. Prototype 4 cockpit</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p3-interface.png" alt="ASS2ROID Prototype 3 — grid interface before the cockpit redesign" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Prototype 3: panels arranged freely, interface as tetris</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/cockpit-gameplay.png" alt="ASS2ROID Prototype 4 — the full cockpit interface" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Prototype 4: everything housed in the cockpit</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block reveal" style="margin-top:clamp(56px,8vw,96px);">
+      <p class="content-label">Reflection</p>
+      <h2>What the dev log says</h2>
+      <p>Building a game is a crash course in UX: you have to work out recurring solutions for how to teach the player the rules, and every rule needs teaching without breaking the fiction. The hint bar is the only white surface in a grey interface. The eye goes there first. Where something sits says how much it matters.</p>
+      <p>The core onboarding rule that emerged: guide, don't freeze. Blocking the drill until the player shook their first drink was extremely frustrating. What worked instead was one important thing at a time, taught where it lives, with small rewards for noticing. The interface arrives bit by bit, pö om pö: nothing shows until it means something.</p>
+      <p>The balance between crude and elegant is very hard to calibrate. A clear moodboard and going back to the games I love kept it on track. It mirrors the balance in the whole ASS2ROID universe: crude and kitsch, smart and derp, stylish and hilarious.</p>
+      <p>Fast mockups looked made in five minutes and broke layouts the game had already solved. Fewer, deeper rounds on the real thing worked better.</p>
+      <p>I started deviating from the design system one small decision at a time, until every panel spoke its own dialect. The way back was one source of truth: a rule sheet, one style per job, with every new idea checked against it instead of memory.</p>
+      <p>On the vibecoding side: knowing about pixels, margins and padding comes in handy, and having a grasp of the design DNA is a must.</p>
+    </div>
+
+    <div class="content-block reveal" style="margin-top:clamp(56px,8vw,96px);">
+      <p class="content-label">Lineage</p>
+      <h2>The games behind the game.</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:clamp(24px,3vw,40px);">
+        <div>
+          <p><strong>Digging downward.</strong> Motherload (XGen Studios, 2004) is the closest ancestor: drilling through Mars, a company behind you, fuel and hull to manage. SteamWorld Dig (Image &amp; Form, 2013): a mine dug one tile at a time, dark below. Dome Keeper (Bippinbits, 2022): resources in a short, repeated run. Dig Dug (Namco, 1982): the arcade root.</p>
+          <p><strong>Mixing and states.</strong> Noita (Nolla Games, 2020): materials and potions that react in ways you learn by trying. Close to the Milk+ menu, the dosage scale and its states.</p>
+          <p><strong>Blue-collar space work, corporate humour.</strong> Hardspace: Shipbreaker (Blackbird Interactive, 2022) is the nearest in tone: debt, a company that owns your time, cheerful paperwork. Deep Rock Galactic (Ghost Ship Games, 2020): mining as a job, with banter. Papers, Please (Lucas Pope, 2013): bureaucracy as comedy — the redacted records and the blasting permit that stays pending.</p>
+        </div>
+        <div>
+          <p><strong>Panels and instruments.</strong> Crying Suns (Alt Shift, 2019) and Deus Ex: Human Revolution (Eidos-Montréal, 2011) from the moodboard. FTL: Faster Than Light (Subset Games, 2012): a ship as a panel of systems. Duskers (Misfits Attic, 2016): dark derelicts seen only through feeds — the dark of The Crack. Highfleet (Konstantin Koshutin, 2021): a physical instrument deck. Objects in Space (Flat Earth Games, 2019): a flight-deck console as the whole interface. Alien: Isolation (Creative Assembly, 2014) and Signalis (rose-engine, 2022): retro-futurist screens that belong to the world.</p>
+          <p><strong>The radio and its hosts.</strong> Grand Theft Auto (Rockstar, from GTA III, 2001): stations with a character each, hosts talking over the music. Fallout (Bethesda, from Fallout 3, 2008): a radio host who comments on what you do. Coach Rocky and the Broadcaster come from here.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="project-nav">
+    <a href="ass2roid" class="project-nav-link prev">
+      <span class="pnl-label">Related Project</span>
+      <span class="pnl-title">&larr; ASS2ROID</span>
+    </a>
+    <span></span>
+  </div>
+
+  <footer>
+    <span>© 2026 Karolina Hallencreutz</span>
+    <span>Stockholm, Sweden</span>
+  </footer>
+
+  <script src="/ripple.js"></script>
+</body>
+</html>
