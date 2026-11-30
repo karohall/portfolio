@@ -1,5 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <circle cx="16" cy="16" r="16" fill="white"/>
-  <circle cx="16" cy="16" r="15" fill="none" stroke="#0000DD" stroke-width="1"/>
-  <text x="16" y="21" font-family="monospace" font-size="13" font-weight="bold" fill="#0000DD" text-anchor="middle">kh</text>
+  <text x="16" y="22" font-family="monospace" font-size="16" font-weight="bold" fill="#0000DD" text-anchor="middle">kh</text>
 </svg>
