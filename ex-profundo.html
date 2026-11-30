@@ -76,9 +76,8 @@
 
     <div class="content-block reveal">
       <p class="content-label">Overview</p>
-      <h2>You're a prospector on a small, absurd mining asteroid.</h2>
-      <p>You dig down through four layers of Korova Rock toward the redacted Core. On the way you mix and drink Milk+, a fictional protein shake, to get stronger. Drink carefully and you're fine. Drink too fast and you tip into altered states: a danger, and the only way to reach the rarest finds. A full run takes about 14 minutes.</p>
-      <p>Ex Profundo is a solo game project built on the ASS2ROID universe, the same fictional mining asteroid that generated a cinematic trailer, an ad campaign and a guidebook for the Borderland festival. The tone is that of the Korova Rock Tourist Guide: dry, official and completely serious about absurd things. In the game's own words: crude and kitsch, smart and derp, stylish and hilarious.</p>
+      <h2>You're a prospector on a small, absurd mining asteroid. Welcome to Korova Rock.</h2>
+      <p>ASS2ROID: Ex Profundo is a solo game project built on the ASS2ROID universe, the same fictional mining asteroid that generated a cinematic trailer, an ad campaign and a guidebook for the Borderland festival. The tone is that of the Korova Rock Tourist Guide: dry, official and completely serious about absurd things. In the game's own words: crude and kitsch, smart and derp, stylish and hilarious.</p>
       <p>Started 20 October 2026. Four prototypes in about six weeks, around 450 commits.</p>
     </div>
 
@@ -92,17 +91,9 @@
             <p>The drill only works while the radio plays. The first thing a new player learns is to press R and tune in.</p>
             <p>The loop from there: dig, collect ingredients, mix Milk+, drink, get stronger, break through harder rock, dig deeper.</p>
             <p>Digging happens on a tile grid with the arrow keys. Each layer's crust needs a certain digging power to break, so you have to drink to go down. The game can't be lost. A broken drill takes the radio with it, leaving only a battery-powered tape, and you switch to a slower pickaxe. The stakes are in what you find and how well you dig, never in losing the run.</p>
+            <p><strong>Milk+ comes in four drinks</strong>, mixed from ingredients found in the rock: Strength (dig harder), Calm (settle), Stamina (everything in your system lasts longer) and Recovery (mend the drill). You shake a bottle, then drink it.</p>
           </div>
-          <div class="content-block" style="margin-bottom:0;">
-            <p><strong>Milk+ comes in four drinks</strong>, mixed from ingredients found in the rock.</p>
-            <ul>
-              <li><strong>Strength:</strong> dig harder</li>
-              <li><strong>Calm:</strong> settle</li>
-              <li><strong>Stamina:</strong> everything in your system lasts longer</li>
-              <li><strong>Recovery:</strong> mend the drill</li>
-            </ul>
-            <p>You shake a bottle, then drink it.</p>
-          </div>
+          <img src="/images/ex-profundo/cockpit-gameplay.png" alt="ASS2ROID: Ex Profundo — cockpit during play, Milk+ menu visible" style="width:100%;display:block;border-radius:2px;">
         </div>
       </div>
 
@@ -111,7 +102,8 @@
         <h2 style="font-size:clamp(18px,2.2vw,24px);margin-bottom:20px;">Drinking slowly is safe. Quick drinks tip you over.</h2>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;">
           <div class="content-block" style="margin-bottom:0;">
-            <p>Every drink pushes a balance meter toward Frenzy or Stillness. The push is multiplied by how many drinks you've had in the last 20 seconds: ×1, ×1.5, ×2, ×3. The scale reads: <em>Get out of our sight → Coward → Meh → We see you → Hell yeah.</em></p>
+            <p>Every drink pushes a balance meter toward Frenzy or Stillness. The push is multiplied by how many drinks you've had in the last 20 seconds: ×1, ×1.5, ×2, ×3.</p>
+            <p style="font-size:12px;letter-spacing:0.04em;white-space:nowrap;overflow-x:auto;padding:8px 0;opacity:0.75;">Get out of our sight &nbsp;→&nbsp; Coward &nbsp;→&nbsp; <strong>Meh</strong> &nbsp;→&nbsp; We see you &nbsp;→&nbsp; Hell yeah</p>
             <p><strong>Frenzy:</strong> the screen tilts, digging power doubles and the drill rattles samples loose. It also wears the drill down until it breaks.</p>
             <p><strong>Stillness:</strong> everything slows, the colours drain to violet and the drill is so precise that every find comes out twice. Frenzy gets you deep. Stillness makes you rich.</p>
             <p>Sealed finds in the rock only give way in Frenzy or Stillness. They are artefacts for the Kroeber Foundation's archive, "recovered under conditions the Kroeber Foundation does not endorse."</p>
@@ -214,24 +206,24 @@
       <p class="content-label">Process</p>
       <h2>Four prototypes in six weeks.</h2>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:clamp(24px,3vw,40px);">
-        <div>
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Prototype 1 — 20 October</p>
-          <p>Built two versions in one evening: a canvas game with arrow-key digging (P1-A) and a click-based DOM version (P1-B). The playtest settled it immediately. P1-B reduced digging to a button. P1-A, where you move through actual rock, was what held attention. The core feel was there on day one.</p>
-          <p style="font-size:13px;opacity:0.6;margin-top:8px;">Playtest note: "Once mixing clicked, kept going back for more; frenzy drove the loop."</p>
+      <div style="display:grid;gap:clamp(24px,3vw,40px);margin-top:clamp(24px,3vw,40px);">
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">Prototype 1 — 20 Oct</p>
+          <div>
+            <p>Built two versions in one evening: a canvas game with arrow-key digging (P1-A) and a click-based DOM version (P1-B). The playtest settled it immediately. P1-B reduced digging to a button. P1-A, where you move through actual rock, was what held attention. The core feel was there on day one.</p>
+            <p style="font-size:13px;opacity:0.6;margin-top:8px;">Playtest note: "Once mixing clicked, kept going back for more; frenzy drove the loop."</p>
+          </div>
         </div>
-        <div>
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Prototype 2 — 21–25 October</p>
-          <p>Three layers, the signed balance meter replacing the old frenzy bar, the dose window multiplier, and the first itch.io build. On day 6: three layers, Milk+, Frenzy, Stillness, the Drift, two endings, a radio and a Field Guide. On day 6, 70 commits in.</p>
-          <p>Tiredness was removed the same day it was added: it existed mainly so Stamina had something to do, and it braked the fun part while the dose window already made fast drinking risky. Stamina became a buffer instead, one rule fewer.</p>
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">Prototype 2 — 21–25 Oct</p>
+          <p>Three layers, the signed balance meter replacing the old frenzy bar, the dose window multiplier, and the first itch.io build. On day 6: three layers, Milk+, Frenzy, Stillness, the Drift, two endings, a radio and a Field Guide. 70 commits in. Tiredness was removed the same day it was added: it existed mainly so Stamina had something to do. Stamina became a buffer instead, one rule fewer.</p>
         </div>
-        <div>
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Prototype 3 — 29 October – 15 November</p>
-          <p>Real sound, three stations and two DJs. The Crack in darkness. A secret menu found through graffiti, rumours and a redacted Field Guide card. Fourteen archive finds with photos, researched at an archaeometry conference to understand how real finds are catalogued: catalogue number, measuring tool in the photo, a close-up where there is detail worth seeing.</p>
-          <p>The Drift went from a 30-second grey box to the full four-minute painted sequence, scenes timed to the song's own clock.</p>
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">Prototype 3 — 29 Oct – 15 Nov</p>
+          <p>Real sound, three stations and two DJs. The Crack in darkness. A secret menu found through graffiti, rumours and a redacted Field Guide card. Fourteen archive finds with photos, researched at an archaeometry conference to understand how real finds are catalogued: catalogue number, measuring tool in the photo, a close-up where there is detail worth seeing. The Drift went from a 30-second grey box to the full four-minute painted sequence, scenes timed to the song's own clock.</p>
         </div>
-        <div>
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Prototype 4 — 16–26 November</p>
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">Prototype 4 — 16–26 Nov</p>
           <p>Six whole-screen mockup directions. Gunmetal won. A design system before any real work: type, a 4/8 grid, colour tokens, every component in every state. Only then the re-skin on its own branch. A full playtest run measured 14 minutes.</p>
         </div>
       </div>
