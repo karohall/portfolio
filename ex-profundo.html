@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ASS2ROID: Ex Profundo | Karolina Hallencreutz</title>
-  <meta name="description" content="A browser game about digging deep into Korova Rock, getting stronger on Milk+ and risking your sanity for the secrets in the strata. Solo design and development.">
+  <meta name="description" content="A browser game about digging deep into Korova Rock, getting stronger on Milk+ and risking your sanity for the secrets in the strata. Solo design and development, 2026.">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://karohall.com/ex-profundo">
@@ -50,7 +50,7 @@
       </div>
       <div class="meta-item">
         <span class="meta-label">Tools</span>
-        <span class="meta-value">Plain JavaScript and Canvas, Claude Code</span>
+        <span class="meta-value">Plain JavaScript and Canvas, Claude Code, Adobe Illustrator, Suno, ElevenLabs</span>
       </div>
       <div class="meta-item">
         <span class="meta-label">Platform</span>
@@ -64,8 +64,9 @@
   </div>
 
   <nav class="page-nav" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0 clamp(24px,8vw,160px);display:flex;gap:clamp(16px,3vw,40px);overflow-x:auto;scrollbar-width:none;white-space:nowrap;">
-    <a href="#game" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">The game</a>
+    <a href="#overview" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Overview</a>
     <a href="#process" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Process</a>
+    <a href="#game" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">The game</a>
     <a href="#interface" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Interface: P4</a>
     <a href="#reflection" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Reflection</a>
     <a href="#lineage" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Lineage</a>
@@ -73,34 +74,85 @@
 
   <div class="project-content">
 
-    <div id="game" class="reveal" style="margin-bottom:clamp(40px,6vw,72px);padding-top:clamp(40px,6vw,72px);">
+    <div class="reveal" style="margin-bottom:clamp(40px,6vw,72px);padding-top:clamp(40px,6vw,72px);">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
         <img src="/images/ex-profundo/p4-frenzy.webp" alt="ASS2ROID: Ex Profundo — Frenzy state at Regolith Prime, screen tilted, digging power doubled" style="width:100%;border-radius:2px;display:block;">
         <img src="/images/ex-profundo/p4-crack.webp" alt="ASS2ROID: Ex Profundo — The Crack at 531m: bioluminescent, Crack Spores glowing" style="width:100%;border-radius:2px;display:block;">
       </div>
     </div>
 
-    <div class="content-block reveal">
+    <!-- OVERVIEW -->
+    <div id="overview" class="content-block reveal">
       <p class="content-label">Overview</p>
-      <h2>You're a prospector on a small, absurd mining asteroid. Welcome to Korova Rock.</h2>
-      <p>ASS2ROID: Ex Profundo is a solo game project built on the ASS2ROID universe, the same fictional mining asteroid that generated a cinematic trailer, an ad campaign and a guidebook for the Borderland festival. The tone is that of the Korova Rock Tourist Guide: dry, official and completely serious about absurd things. In the game's own words: crude and kitsch, smart and derp, stylish and hilarious.</p>
-      <p>Started 20 October 2026. Four prototypes in about six weeks, around 450 commits.</p>
+      <h2>A solo game project, designed and built from scratch in six weeks.</h2>
+      <p>ASS2ROID: Ex Profundo is a browser game built on the ASS2ROID universe, the same fictional mining asteroid that generated a cinematic trailer, an ad campaign and a guidebook for the Borderland festival. You play a prospector on Korova Rock: dig through five strata, mix Milk+ energy drinks to drill harder, find the secrets in the layers and choose how deep to go.</p>
+      <p>Started 20 October 2026. Four prototypes in about six weeks, ~450 commits. The goal was to prove that I can both build a game and design a coherent, documented interface for it.</p>
     </div>
 
-    <!-- THE CORE LOOP + DOSAGE -->
-    <div class="reveal" style="display:grid;gap:clamp(32px,5vw,64px);margin-top:clamp(56px,8vw,96px);margin-bottom:clamp(56px,8vw,96px);">
+    <!-- PROCESS -->
+    <div id="process" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
+      <p class="content-label">Process</p>
+      <h2>Four prototypes. Each one a question answered.</h2>
+
+      <div style="display:grid;gap:clamp(24px,3vw,40px);margin-top:clamp(24px,3vw,40px);">
+
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:start;">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;padding-top:4px;">P1 — 20 Oct</p>
+          <div>
+            <p><strong>Question: does the core feel work?</strong> Built two versions in one evening: a canvas game with arrow-key digging and a click-based DOM version. The playtest settled it immediately. Clicking reduced digging to a button. Moving through actual rock held attention. The dosage meter, Frenzy state and Milk+ mixing were all working by end of day one.</p>
+            <img src="/images/ex-profundo/p1-frenzy.png" alt="Prototype 1 — first Frenzy state: tilted shaft, sealed find opening" style="width:100%;display:block;border-radius:2px;margin-top:16px;">
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:start;">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;padding-top:4px;">P2 — 21–25 Oct</p>
+          <div>
+            <p><strong>Question: how much can fit in one week?</strong> Three layers, Frenzy, Stillness, the Drift, two endings, a radio and a Field Guide, all in the first itch.io build. 70 commits in. One feature was tried and removed the same day it was added: a tiredness mechanic. It existed mainly so Stamina had something to do. Stamina became a buffer instead, one rule fewer.</p>
+            <img src="/images/ex-profundo/p2-layer-cleared.png" alt="Prototype 2 — layer cleared screen showing the journey across strata" style="width:100%;display:block;border-radius:2px;margin-top:16px;">
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:start;">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;padding-top:4px;">P3 — 29 Oct – 15 Nov</p>
+          <div>
+            <p><strong>Question: does the world hold up?</strong> Real sound: three stations, original music, one jingle and one slogan per station. The Crack in darkness. A secret menu hidden in songs and graffiti. Fourteen archive finds, researched at an archaeometry conference: catalogue number, measuring tool in the photo, a close-up where there is detail worth seeing. The Drift went from a 30-second grey box to a four-minute painted sequence timed to the song's own clock.</p>
+            <p style="font-size:13px;opacity:0.6;margin-top:8px;">Playtest: the interface felt daunting, so I removed text rather than adding it. A secret was never found, so its clues were redesigned.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);margin-top:16px;">
+              <figure style="margin:0;">
+                <img src="/images/ex-profundo/p3-core.png" alt="Prototype 3 — The Core ending: challenge coin, shift recorder, 712m" style="width:100%;display:block;border-radius:2px;">
+                <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Core ending</figcaption>
+              </figure>
+              <figure style="margin:0;">
+                <img src="/images/ex-profundo/p3-drift.png" alt="Prototype 3 — the Drift before the painted sequence" style="width:100%;display:block;border-radius:2px;">
+                <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Drift, first version</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:start;">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;padding-top:4px;">P4 — 16–26 Nov</p>
+          <div>
+            <p><strong>Question: can a game interface be designed like a product?</strong> Six whole-screen mockup directions explored before a line of code was touched. Gunmetal won. Then a full design system: type scale, 4/8 grid, colour tokens, every component in every state. The re-skin came last, branch by branch, checked against the rule sheet rather than memory. A full playtest run measured 14 minutes.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- THE GAME -->
+    <div id="game" class="reveal" style="display:grid;gap:clamp(32px,5vw,64px);margin-top:clamp(56px,8vw,96px);margin-bottom:clamp(56px,8vw,96px);">
 
       <div style="border-left:2px solid var(--blue);padding-left:clamp(20px,3vw,40px);">
         <p style="font-size:12px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">The core loop</p>
-        <h2 style="font-size:clamp(18px,2.2vw,24px);margin-bottom:20px;">Music first. Nothing on Korova Rock runs without a soundtrack.</h2>
+        <h2 style="font-size:clamp(18px,2.2vw,24px);margin-bottom:20px;">Dig, mix, drink, go deeper. The radio has to be on for any of it to work.</h2>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;">
           <div class="content-block" style="margin-bottom:0;">
-            <p>The drill only works while the radio plays. The first thing a new player learns is to press R and tune in.</p>
-            <p>The loop from there: dig, collect ingredients, mix Milk+, drink, get stronger, break through harder rock, dig deeper.</p>
-            <p>Digging happens on a tile grid with the arrow keys. Each layer's crust needs a certain digging power to break, so you have to drink to go down. The game can't be lost. A broken drill takes the radio with it, leaving only a battery-powered tape, and you switch to a slower pickaxe. The stakes are in what you find and how well you dig, never in losing the run.</p>
-            <p><strong>Milk+ comes in four drinks</strong>, mixed from ingredients found in the rock: Strength (dig harder), Calm (settle), Stamina (everything in your system lasts longer) and Recovery (mend the drill). You shake a bottle, then drink it.</p>
+            <p>The game can't be lost. A broken drill takes the radio with it, leaving a battery-powered tape and a slower pickaxe. The stakes are in what you find and how well you dig, never in losing the run.</p>
+            <p><strong>Milk+ comes in four drinks</strong>, mixed from ingredients found in the rock: Strength (dig harder), Calm (settle), Stamina (everything lasts longer) and Recovery (mend the drill). You shake a bottle, then drink it. Secret recipes are hidden in songs and graffiti, and you piece them together across a playthrough.</p>
+            <p>Three radio stations, each with a gameplay perk: The Pump Zone (you dig faster), Disco Gravitas (mixing is quicker), Void FM (a mood, except in The Crack, where it gives night vision). All songs are original. The stations have slogans and jingles but no DJ voice — the music itself carries the personality.</p>
           </div>
-          <img src="/images/ex-profundo/ds-shake-keys.png" alt="ASS2ROID: Ex Profundo — shake and drink keys: backlit keycap in every state, the Milk+ menu live beside it" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/ex-profundo/ds-shake-keys.png" alt="Shake and drink keys: backlit keycap in every state, the Milk+ menu live beside it" style="width:100%;display:block;border-radius:2px;">
         </div>
       </div>
 
@@ -109,305 +161,102 @@
         <h2 style="font-size:clamp(18px,2.2vw,24px);margin-bottom:20px;">Drinking slowly is safe. Quick drinks tip you over.</h2>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;">
           <div class="content-block" style="margin-bottom:0;">
-            <p>Every drink pushes a balance meter toward Frenzy or Stillness. The push is multiplied by how many drinks you've had in the last 20 seconds: ×1, ×1.5, ×2, ×3.</p>
-            <p style="font-size:12px;letter-spacing:0.04em;white-space:nowrap;overflow-x:auto;padding:8px 0;opacity:0.75;">Get out of our sight &nbsp;→&nbsp; Coward &nbsp;→&nbsp; <strong>Meh</strong> &nbsp;→&nbsp; We see you &nbsp;→&nbsp; Hell yeah</p>
+            <p>Every drink pushes a balance meter toward Frenzy or Stillness. The push is multiplied by how many drinks you have had in the last 20 seconds: ×1, ×1.5, ×2, ×3.</p>
             <p><strong>Frenzy:</strong> the screen tilts, digging power doubles and the drill rattles samples loose. It also wears the drill down until it breaks.</p>
-            <p><strong>Stillness:</strong> everything slows, the colours drain to violet and the drill is so precise that every find comes out twice. Frenzy gets you deep. Stillness makes you rich.</p>
-            <p>Sealed finds in the rock only give way in Frenzy or Stillness. They are artefacts for the Kroeber Foundation's archive, "recovered under conditions the Kroeber Foundation does not endorse."</p>
+            <p><strong>Stillness:</strong> everything slows, colours drain to violet and every find comes out twice. Frenzy gets you deep. Stillness makes you rich.</p>
+            <p>Sealed finds in the rock only open in Frenzy or Stillness. They are artefacts for the Kroeber Foundation's archive, "recovered under conditions the Kroeber Foundation does not endorse."</p>
           </div>
-          <img src="/images/ex-profundo/ds-dosage-cluster-2.png" alt="ASS2ROID dosage meter: all five states shown full-width — balanced, half-way to Frenzy, full Frenzy, half-way to Stillness, full Stillness" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/ex-profundo/ds-dosage-cluster-2.png" alt="Dosage meter: all five states shown full-width — balanced through Frenzy and Stillness" style="width:100%;display:block;border-radius:2px;">
         </div>
       </div>
 
     </div>
 
-    <!-- THE STRATA -->
-    <div class="content-block reveal">
-      <p class="content-label">The Strata</p>
-      <h2>Five layers. Each plays differently.</h2>
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,2vw,24px);margin-top:clamp(24px,3vw,40px);">
-        <div>
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Layer 01</p>
-          <p><strong>Regolith Prime</strong></p>
-          <p style="font-size:14px;opacity:0.75;">The learning layer.</p>
-        </div>
-        <div>
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Layer 02</p>
-          <p><strong>The Shaker Strata</strong></p>
-          <p style="font-size:14px;opacity:0.75;">Fossil protein shakers that you drink on the spot, contents unknown.</p>
-        </div>
-        <div>
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Layer 03</p>
-          <p><strong>The Chrome Vein</strong></p>
-          <p style="font-size:14px;opacity:0.75;">Blocked by undiggable Näsa™ chrome slabs. The way down becomes a route to find.</p>
-        </div>
-        <div>
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Layer 04</p>
-          <p><strong>The Crack</strong></p>
-          <p style="font-size:14px;opacity:0.75;">Dark and bioluminescent. You only see a few tiles around you, and the Crack Spores glow green.</p>
-        </div>
-        <div>
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">Destination</p>
-          <p><strong>The Core</strong></p>
-          <p style="font-size:14px;opacity:0.75;">Not a layer. Breaking through to it is the arrival, and one of two endings.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="reveal" style="margin-top:clamp(32px,4vw,56px);margin-bottom:clamp(32px,4vw,56px);">
-      <img src="/images/ex-profundo/ds-world-tiles.png" alt="ASS2ROID: Ex Profundo — the four layer materials: Regolith Prime, Shaker Strata, Chrome Vein, The Crack" style="width:100%;display:block;border-radius:2px;">
-    </div>
-
-    <!-- DISCOVERY + RADIO -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;margin-top:clamp(56px,8vw,96px);margin-bottom:clamp(56px,8vw,96px);" class="reveal">
-      <div class="content-block" style="margin-bottom:0;">
-        <p class="content-label">Discovery</p>
-        <h2>The radio teaches you things.</h2>
-        <p>Secret-menu recipes are hidden in songs and graffiti. Finding them is the game inside the game.</p>
-        <p><strong>Candygirl</strong> is chanted in an acid-techno track. Drinking it lets you run up the tunnel for 45 seconds, and in The Crack it turns the cave into a slow, photosensitivity-safe underground rave.</p>
-        <p><strong>Doppio+</strong> is pieced together from Italian graffiti in the rock ("DUO DI WHEY… UNA DI POWDER"), a redacted Field Guide card that fills in one word per clue, and a bar rumour that gives you the key.</p>
-        <p>The Field Guide collects cards for layers, ingredients, artefacts and states, with empty slots marking what's still hidden.</p>
-        <p>The lore is never explained, only overheard. There's no briefing and no narrator. The story of Korova Rock comes in pieces from four voices, each with its own channel and bias: the Kroeber Foundation (dry, museum-like, never endorsing anything), the Belt Authority (official, curt, heavily redacted), the radio (loud, commercial, sincere about the wrong things) and whoever was here before (the secret menu, in pieces).</p>
-      </div>
-      <div class="content-block" style="margin-bottom:0;">
-        <p class="content-label">The Radio</p>
-        <h2>Three stations, each with a gameplay perk.</h2>
-        <ul>
-          <li><strong>The Pump Zone</strong> (80s metal and gym): you dig faster.</li>
-          <li><strong>Disco Gravitas</strong> (Italo and space disco): you shake to the beat, so mixing is quicker.</li>
-          <li><strong>Void FM</strong> (futurepop at the edge of emptiness): a mood, except in The Crack, where it gives night vision.</li>
-        </ul>
-        <p>Näsa Big Space™ ad breaks cut into whatever is playing. Stillness muffles and slows the music. Frenzy speeds it up and roughens it.</p>
-        <p>All songs are original. I wrote the lyrics and the music was generated in Suno. DJ voices were made with ElevenLabs and then switched off: they read as cringe, and the music's own changes carried the mood better.</p>
-      </div>
-    </div>
-
-    <div class="reveal" style="margin-top:clamp(32px,4vw,56px);margin-bottom:clamp(32px,4vw,56px);">
-      <img src="/images/ex-profundo/p4-crack.webp" alt="ASS2ROID: Ex Profundo — The Crack at 531m: dark, bioluminescent, Crack Spores glowing green" style="width:100%;display:block;border-radius:2px;">
-    </div>
-
-    <!-- THE DRIFT -->
     <div class="pull-quote reveal">
       <p>"CONTACT LOST. You let go of the Rock and drifted out into the vast nothingness of space. It was very quiet. It was not unpleasant."</p>
     </div>
 
-    <div class="content-grid reveal" style="align-items:start;margin-top:clamp(56px,8vw,96px);">
+    <div class="content-grid reveal" style="align-items:start;margin-top:clamp(56px,8vw,96px);margin-bottom:clamp(56px,8vw,96px);">
       <div class="content-block">
         <p class="content-label">The Drift</p>
         <h2>A second ending. Drink a Calm while already in Stillness and the shaft lets go.</h2>
-        <p>The prospector drifts out into space for a whole song, Stella's Show. It's a four-minute painted sequence in watercolour: navy-teal washes, wet-in-wet planets, nebulae, auroras, a wormhole and finally a sunrise.</p>
-        <p>There's nothing to do but watch, and steer gently with the arrows. It's sublime, existential and calm: a soft death and an ending of its own. It is signposted but never accidental.</p>
-        <p>It ends: "CONTACT LOST. You let go of the Rock and drifted out into the vast nothingness of space. It was very quiet. It was not unpleasant."</p>
+        <p>The prospector drifts out into space for a whole song, Stella's Show. It's a four-minute painted sequence: navy-teal washes, wet-in-wet planets, nebulae, auroras and a sunrise. There's nothing to do but watch, and steer gently with the arrows.</p>
+        <p>It is signposted but never accidental. It ends: "It was very quiet. It was not unpleasant."</p>
       </div>
       <div>
         <img src="/images/ex-profundo/p4-drift.webp" alt="ASS2ROID: Ex Profundo — The Drift: contact lost at 108m, the shift recorder open, the Rock behind you" style="width:100%;display:block;border-radius:2px;margin-bottom:clamp(8px,1.5vw,16px);">
-        <img src="/images/ex-profundo/ds-drift-art.webp" alt="ASS2ROID: Ex Profundo — the Drift art sheet: watercolour planets, teapots, auroras and nebulae on navy" style="width:100%;display:block;border-radius:2px;">
-        <p style="font-size:11px;opacity:0.5;margin-top:8px;">Drift assets: watercolour planets, teapots, nebulae, Aurora, wormhole</p>
+        <img src="/images/ex-profundo/ds-drift-art.webp" alt="Drift art sheet: watercolour planets, teapots, auroras and nebulae on a navy background" style="width:100%;display:block;border-radius:2px;">
       </div>
     </div>
 
-    <!-- PROCESS: FOUR PROTOTYPES -->
-    <div id="process" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
-      <p class="content-label">Process</p>
-      <h2>Four prototypes in six weeks.</h2>
-
-      <div style="display:grid;gap:clamp(24px,3vw,40px);margin-top:clamp(24px,3vw,40px);">
-
-        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">Prototype 1 — 20 Oct</p>
-          <div>
-            <p>Built two versions in one evening: a canvas game with arrow-key digging (P1-A) and a click-based DOM version (P1-B). The playtest settled it immediately. P1-B reduced digging to a button. P1-A, where you move through actual rock, was what held attention. The core feel was there on day one.</p>
-            <p style="font-size:13px;opacity:0.6;margin-top:8px;">Playtest note: "Once mixing clicked, kept going back for more; frenzy drove the loop."</p>
-            <img src="/images/ex-profundo/p1-frenzy.png" alt="Prototype 1 — first Frenzy: tilted shaft, sealed find opening" style="width:100%;display:block;border-radius:2px;margin-top:16px;">
-          </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">Prototype 2 — 21–25 Oct</p>
-          <div>
-            <p>Three layers, the signed balance meter replacing the old frenzy bar, the dose window multiplier, and the first itch.io build. On day 6: three layers, Milk+, Frenzy, Stillness, the Drift, two endings, a radio and a Field Guide. 70 commits in. Tiredness was removed the same day it was added: it existed mainly so Stamina had something to do. Stamina became a buffer instead, one rule fewer.</p>
-            <img src="/images/ex-profundo/p2-layer-cleared.png" alt="Prototype 2 — layer cleared screen showing the journey across strata" style="width:100%;display:block;border-radius:2px;margin-top:16px;">
-          </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">Prototype 3 — 29 Oct – 15 Nov</p>
-          <div>
-            <p>Real sound, three stations and two DJs. The Crack in darkness. A secret menu found through graffiti, rumours and a redacted Field Guide card. Fourteen archive finds with photos, researched at an archaeometry conference to understand how real finds are catalogued: catalogue number, measuring tool in the photo, a close-up where there is detail worth seeing. The Drift went from a 30-second grey box to the full four-minute painted sequence, scenes timed to the song's own clock.</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);margin-top:16px;">
-              <figure style="margin:0;">
-                <img src="/images/ex-profundo/p3-core.png" alt="Prototype 3 — The Core ending: challenge coin, shift recorder, 712m" style="width:100%;display:block;border-radius:2px;">
-                <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Core ending</figcaption>
-              </figure>
-              <figure style="margin:0;">
-                <img src="/images/ex-profundo/p3-drift.png" alt="Prototype 3 — the first Drift: a single star field before the painted sequence" style="width:100%;display:block;border-radius:2px;">
-                <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Drift, first version</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">Prototype 4 — 16–26 Nov</p>
-          <div>
-            <p>The design phase. Six whole-screen mockup directions explored before a line of real code was touched. Gunmetal won. Then a full design system: type, a 4/8 grid, colour tokens, every component in every state, one style per job. The re-skin came last, branch by branch, checked against the rule sheet rather than memory. A full playtest run measured 14 minutes.</p>
-          </div>
-        </div>
-
-      </div>
-
-      <p style="margin-top:clamp(32px,4vw,56px);">Each prototype was playtested with a written guide and the findings fed straight back into the design. The interface felt daunting, so I removed text rather than adding it. A secret was never found, so its clues were redesigned. One feature was tried and reverted: a mission log to the left of the shaft. The numbers said yes. The feeling said no.</p>
-    </div>
-
-    <!-- DESIGN SYSTEM DOCUMENTATION -->
-
+    <!-- INTERFACE: P4 -->
     <div id="interface" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
       <p class="content-label">Interface: Prototype 4</p>
-      <h2>The design system.</h2>
-      <p>Neutral cold steel, one glow colour for act now (bioluminescent cyan), amber for warnings and guidance. Type is Chakra Petch for titles and numbers, Inter for sentences, IBM Plex Sans for what is printed or lit on the machine. Nothing under 12 px, except keycap letters and map tiles.</p>
-      <p>One physical language throughout: raised means press, sunken means read; cyan means on, amber means attention. Every number rolls on drums. Labels are backlit: dark when the rover is off, lit during the shift. Parts not yet revealed arrive as faint ghost frames. Instruments are counters behind glass, digging power as pips, the drill as a segmented bar, indicator lamps and aviation-style keys. The dosage meter is a car-style instrument cluster with a weighted needle.</p>
+      <h2>Six directions. One rule sheet. A design system built like a product.</h2>
+      <p>Neutral cold steel, one glow (bioluminescent cyan, cyan means on), amber for warnings. Raised means press, sunken means read. One style per job: nothing gets a look before it has a function. Numbers roll on drums. Labels are backlit: dark when the rover is off, lit during the shift. Parts not yet revealed arrive as ghost frames.</p>
     </div>
 
-    <!-- GROUP 1: DIRECTIONS -->
-    <div class="reveal" style="margin-top:clamp(32px,4vw,56px);">
-      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">01–06 &nbsp;·&nbsp; Directions: six whole-screen explorations</p>
+    <!-- DIRECTIONS -->
+    <div class="reveal" style="margin-top:clamp(24px,3vw,40px);">
+      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;padding:0 0;">Six whole-screen explorations before a line of code was touched</p>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(8px,1.5vw,16px);">
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-1-comic.png" alt="UI direction 1: Comic ink control panel, the first full-screen concept" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/ex-profundo/ds-mockup-1-comic.png" alt="Direction 1: Comic ink, hand-drawn control panel feel" style="width:100%;display:block;border-radius:2px;">
           <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">1. Comic ink</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-2a-instrument.png" alt="UI direction 2a: Instrument-grade, Braun hardware, hairline rules" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/ex-profundo/ds-mockup-2a-instrument.png" alt="Direction 2a: Instrument-grade, Braun hardware, hairline rules" style="width:100%;display:block;border-radius:2px;">
           <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">2a. Instrument-grade</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-2b-crt.webp" alt="UI direction 2b: Retro-futurist CRT, phosphor green on black" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/ex-profundo/ds-mockup-2b-crt.webp" alt="Direction 2b: Retro-futurist CRT, phosphor green on black" style="width:100%;display:block;border-radius:2px;">
           <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">2b. Retro-futurist CRT</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-2c-editorial.png" alt="UI direction 2c: Editorial, Swiss grid, one signal colour" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/ex-profundo/ds-mockup-2c-editorial.png" alt="Direction 2c: Editorial, Swiss grid, one signal colour" style="width:100%;display:block;border-radius:2px;">
           <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">2c. Editorial</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-2d-identity.webp" alt="UI direction 2d: Identity, navy, neon, chamfered frames — Gunmetal" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">2d. Identity — Gunmetal (chosen)</figcaption>
+          <img src="/images/ex-profundo/ds-mockup-2d-identity.webp" alt="Direction 2d: Identity, Gunmetal — dark navy, bioluminescent cyan, chamfered frames. Chosen." style="width:100%;display:block;border-radius:2px;">
+          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">2d. Gunmetal — chosen</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-colours.png" alt="Colour scales for three systems considered: Night shift, Deep shaft, Foundation, with contrast ratios" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/ex-profundo/ds-colours.png" alt="Colour scales: three systems considered (Night shift, Deep shaft, Foundation) with contrast ratios" style="width:100%;display:block;border-radius:2px;">
           <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Colour scales: three systems, with contrast ratios</figcaption>
         </figure>
       </div>
     </div>
 
-    <!-- GROUP 2: TYPE AND IDENTITY -->
+    <!-- KEY DESIGN DECISIONS -->
     <div class="reveal" style="margin-top:clamp(32px,4vw,56px);">
-      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">07–09 &nbsp;·&nbsp; Type and identity</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-wordmark.webp" alt="ASS2ROID wordmark: three directions shown large and at game sizes — Instrument, Fault and Dug" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Wordmark: three directions (Instrument, Fault, Dug)</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/logo.webp" alt="ASS2ROID: Ex Profundo — final wordmark, Instrument direction, on dark and light" style="width:100%;display:block;border-radius:2px;background:#0b0c0e;object-fit:contain;padding:4px 0;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Final wordmark: Instrument direction, on dark and light</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <!-- GROUP 3: THE WORLD -->
-    <div class="reveal" style="margin-top:clamp(32px,4vw,56px);">
-      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">10–17 &nbsp;·&nbsp; The world</p>
-
-      <img src="/images/ex-profundo/ds-tile-lab.webp" alt="Tile lab: the rock tuned with sliders, one layer at a time, settings copied to code" style="width:100%;display:block;border-radius:2px;">
-      <p style="font-size:11px;opacity:0.5;margin-top:8px;margin-bottom:clamp(12px,2vw,24px);">Tile lab: the rock tuned with sliders, one layer at a time</p>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-world-tiles.png" alt="Four layer materials with your settings: Regolith Prime, Shaker Strata, Chrome Vein, The Crack" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Layer materials</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-world-overlays.png" alt="Complete tile and icon set: rock, Näsa slab, hard band, crust, plates, graffiti, finds, Crack Spores and the prospector" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Full tile and icon set</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-world-sidewalls.png" alt="Side walls: bedrock left, depth gauge right, four moments of a shift from before the first dig to Layer 4" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Side walls: bedrock and depth gauge</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-world-sidewalls-2.png" alt="Side walls at scale in the full mining window, two moments of a shift" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Side walls in the full mining window</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-world-screens.png" alt="Start screen and layer cleared: each screen full-size over the layer it belongs to, with the depth gauge on the side" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Start and layer cleared screens</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-world-archive.png" alt="Archive photo in the game: Hand stencils KR-1 D 0006, pigment still glowing, one clear way out" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Archive photo: the find, its card, one clear way out</figcaption>
-        </figure>
-      </div>
-
-    </div>
-
-    <!-- GROUP 4: INSTRUMENTS -->
-    <div class="reveal" style="margin-top:clamp(32px,4vw,56px);">
-      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">18–22 &nbsp;·&nbsp; Instruments</p>
-
+      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">Key design decisions</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);margin-bottom:clamp(8px,1.5vw,16px);">
         <figure style="margin:0;">
           <img src="/images/ex-profundo/ds-dosage-sweep.png" alt="Dosage meter as a sweep gauge instrument: five states from balanced to Frenzy and Stillness" style="width:100%;display:block;border-radius:2px;">
           <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Dosage: sweep gauge direction</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-dosage-cluster.png" alt="Dosage meter as a car instrument cluster with a full-width arc: the chosen direction" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Dosage: car cluster direction (chosen)</figcaption>
+          <img src="/images/ex-profundo/ds-dosage-cluster.png" alt="Dosage meter as a car instrument cluster with a weighted arc needle — chosen" style="width:100%;display:block;border-radius:2px;">
+          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Dosage: car cluster direction — chosen</figcaption>
         </figure>
       </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);margin-bottom:clamp(8px,1.5vw,16px);">
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-dosage-cluster-2.png" alt="Dosage car cluster at full width: all five states shown with shake and dose window gauges" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Full-width cluster: all five states</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-shake-keys.png" alt="Shake and drink key: backlit keycap in every state, the live Milk+ menu beside it" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Shake key: backlit keycap, all states</figcaption>
-        </figure>
-      </div>
-
-      <img src="/images/ex-profundo/ds-shake-hardware.png" alt="Shake and drink keys as hardware: backlit keycap and annunciator push-button, every state, with the live Milk+ menu showing Doppio+" style="width:100%;display:block;border-radius:2px;">
-      <p style="font-size:11px;opacity:0.5;margin-top:8px;margin-bottom:clamp(12px,2vw,24px);">Shake keys as hardware: both directions, every state, Milk+ menu live</p>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);margin-bottom:clamp(8px,1.5vw,16px);">
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-radio-directions.png" alt="The radio: four directions — COM aviation, DIN car head unit, tractor analogue dial, rubber keys — at the game's real 936×100 px size in Gunmetal tokens" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Radio: four directions (COM, DIN, analogue, rubber keys)</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-radio-knobs.png" alt="Radio knobs: four directions — matte rubber knurled, chicken-head, skirted aviation, dimple car stereo — VOL and TUNE at real size, clickable" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Radio knobs: four directions (rubber, chicken-head, skirted aviation, dimple)</figcaption>
-        </figure>
-      </div>
+      <img src="/images/ex-profundo/ds-shake-hardware.png" alt="Shake and drink keys as hardware: backlit keycap and annunciator push-button, every state, with the live Milk+ menu" style="width:100%;display:block;border-radius:2px;">
+      <p style="font-size:11px;opacity:0.5;margin-top:8px;">Shake key: two hardware directions — backlit keycap and annunciator push-button — with the live Milk+ menu</p>
     </div>
 
-    <!-- GROUP 5: DESIGN SYSTEM AND ART -->
+    <!-- THE RULE SHEET -->
     <div class="reveal" style="margin-top:clamp(32px,4vw,56px);">
-      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">23–27 &nbsp;·&nbsp; Design system and art</p>
-
-      <img src="/images/ex-profundo/ds-design-system-rules.png" alt="ASS2ROID design system rules: one style per job — name a thing (backlit print), show a value (a readout), press during play (aviation key), press outside play (split push-light), which key (a keycap)" style="width:100%;display:block;border-radius:2px;">
-      <p style="font-size:11px;opacity:0.5;margin-top:8px;margin-bottom:clamp(12px,2vw,24px);">Rules: one style per job. Raised is pressed, sunken is read, cyan is on, amber is attention.</p>
-
-      <img src="/images/ex-profundo/ds-design-system-keys.png" alt="Design system: panels, keys and readouts in every state, the 4 px grid, panel as aluminium lit from above, key states from can-shake to ready to secret menu" style="width:100%;display:block;border-radius:2px;">
-      <p style="font-size:11px;opacity:0.5;margin-top:8px;margin-bottom:clamp(12px,2vw,24px);">Components: panels, keys, readouts — every state</p>
+      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">The design system</p>
+      <img src="/images/ex-profundo/ds-design-system-rules.png" alt="Design system rules: one style per job — name a thing (backlit print), show a value (a readout), press during play (aviation key), press outside play (split push-light)" style="width:100%;display:block;border-radius:2px;">
+      <p style="font-size:11px;opacity:0.5;margin-top:8px;margin-bottom:clamp(12px,2vw,24px);">Rules: one style per job. Written 26 Nov — where an older section disagrees, this one wins.</p>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-type-colour.png" alt="Type table: which font goes where, with breaks — where the game deviates from the rules and what changes on 26 Nov" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Type table and breaks</figcaption>
+          <img src="/images/ex-profundo/ds-design-system-keys.png" alt="Components: panels, keys and readouts in every state, the 4 px grid, the ghost for unrevealed parts" style="width:100%;display:block;border-radius:2px;">
+          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Panels, keys, readouts — every state</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-colour-tokens.png" alt="Colour tokens: Ink, Panel, Raised, Steel, Text, Faint, Aluminium, Glass, Deck, Fluo, Spore, Amber, Violet, Candy, Doppio, Näsa — with contrast ratios and usage notes" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/ex-profundo/ds-colour-tokens.png" alt="Colour tokens: Ink, Panel, Raised, Steel, Text, Faint, Aluminium, Glass, Deck, Fluo, Spore, Amber, Violet, Candy, Doppio, Näsa — with contrast ratios" style="width:100%;display:block;border-radius:2px;">
           <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Colour tokens with contrast ratios</figcaption>
         </figure>
       </div>
@@ -415,15 +264,15 @@
 
     <!-- P3 VS P4 -->
     <div class="reveal" style="margin-top:clamp(32px,4vw,56px);margin-bottom:clamp(56px,8vw,96px);">
-      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">Prototype 3 interface vs. Prototype 4 cockpit</p>
+      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">Before and after: Prototype 3 vs. Prototype 4</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/p3-regolith.png" alt="ASS2ROID Prototype 3 — Regolith Prime with radio and panels arriving progressively" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Prototype 3: panels arriving progressively, interface as tetris</figcaption>
+          <img src="/images/ex-profundo/p3-regolith.png" alt="Prototype 3 — Regolith Prime: panels arriving progressively as the shift unfolds" style="width:100%;display:block;border-radius:2px;">
+          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">P3: panels arrive one by one, the interface grows with the shift</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-2d-identity.webp" alt="ASS2ROID Prototype 4 — the cockpit direction: everything housed in the rover interface" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Prototype 4: everything housed in the cockpit</figcaption>
+          <img src="/images/ex-profundo/ds-mockup-2d-identity.webp" alt="Prototype 4 — the Gunmetal cockpit: everything housed in one frame from the start" style="width:100%;display:block;border-radius:2px;">
+          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">P4: everything housed in the cockpit from the start, parts ghosted until earned</figcaption>
         </figure>
       </div>
     </div>
@@ -432,12 +281,10 @@
     <div id="reflection" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
       <p class="content-label">Reflection</p>
       <h2>What the dev log says</h2>
-      <p>Building a game is a crash course in UX: you have to work out recurring solutions for how to teach the player the rules, and every rule needs teaching without breaking the fiction. The hint bar is the only white surface in a grey interface. The eye goes there first. Where something sits says how much it matters.</p>
-      <p>The core onboarding rule that emerged: guide, don't freeze. Blocking the drill until the player shook their first drink was extremely frustrating. What worked instead was one important thing at a time, taught where it lives, with small rewards for noticing. The interface arrives bit by bit, pö om pö: nothing shows until it means something.</p>
-      <p>The balance between crude and elegant is very hard to calibrate. A clear moodboard and going back to the games I love kept it on track. It mirrors the balance in the whole ASS2ROID universe: crude and kitsch, smart and derp, stylish and hilarious.</p>
-      <p>Fast mockups looked made in five minutes and broke layouts the game had already solved. Fewer, deeper rounds on the real thing worked better.</p>
-      <p>I started deviating from the design system one small decision at a time, until every panel spoke its own dialect. The way back was one source of truth: a rule sheet, one style per job, with every new idea checked against it instead of memory.</p>
-      <p>On the vibecoding side: knowing about pixels, margins and padding comes in handy, and having a grasp of the design DNA is a must.</p>
+      <p>Building a game is a crash course in UX: every rule needs teaching without breaking the fiction. The hint bar is the only white surface in a grey interface. The eye goes there first. Where something sits says how much it matters.</p>
+      <p>The core onboarding rule that emerged: guide, don't freeze. Blocking the drill until the player shook their first drink was extremely frustrating. What worked instead was one important thing at a time, taught where it lives, with small rewards for noticing. The interface arrives bit by bit: nothing shows until it means something.</p>
+      <p>I started deviating from the design system one small decision at a time, until every panel spoke its own dialect. The way back was one source of truth: a rule sheet, one style per job, every new idea checked against it rather than memory. The last week of P4 was spent applying it branch by branch.</p>
+      <p>On the vibecoding side: knowing about pixels, margins and padding comes in handy, and having a grasp of the design DNA is a must. Fast, throwaway mockups looked made in five minutes and broke layouts the game had already solved. Fewer, deeper rounds on the real thing worked better.</p>
     </div>
 
     <!-- LINEAGE -->
@@ -446,13 +293,13 @@
       <h2>The games behind the game.</h2>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:clamp(24px,3vw,40px);">
         <div>
-          <p><strong>Digging downward.</strong> Motherload (XGen Studios, 2004) is the closest ancestor: drilling through Mars, a company behind you, fuel and hull to manage. SteamWorld Dig (Image &amp; Form, 2013): a mine dug one tile at a time, dark below. Dome Keeper (Bippinbits, 2022): resources in a short, repeated run. Dig Dug (Namco, 1982): the arcade root.</p>
-          <p><strong>Mixing and states.</strong> Noita (Nolla Games, 2020): materials and potions that react in ways you learn by trying. Close to the Milk+ menu, the dosage scale and its states.</p>
-          <p><strong>Blue-collar space work, corporate humour.</strong> Hardspace: Shipbreaker (Blackbird Interactive, 2022) is the nearest in tone: debt, a company that owns your time, cheerful paperwork. Deep Rock Galactic (Ghost Ship Games, 2020): mining as a job, with banter. Papers, Please (Lucas Pope, 2013): bureaucracy as comedy, the redacted records and the blasting permit that stays pending.</p>
+          <p><strong>Digging downward.</strong> Motherload (XGen Studios, 2004) is the closest ancestor: drilling through Mars, a company behind you, resources and hull to manage. The core loop maps almost directly. Cargo Bridge and the browser games of that era are in here too: systems that reward patience and planning, played in a browser, nothing explained.</p>
+          <p><strong>Dark work and corporate absurdity.</strong> Hardspace: Shipbreaker (Blackbird Interactive, 2022) is the nearest in tone: debt, a company that owns your time, cheerful paperwork around dangerous work. RimWorld (Ludeon Studios, 2018): a simulation that generates its own stories, dry event text, emergent tragedy delivered in the same font as good news.</p>
+          <p><strong>The Drift.</strong> FTL: Faster Than Light (Subset Games, 2012): the moment a run ends and you watch the last systems fail. The Drift is partly from there, an ending that earns its quietness.</p>
         </div>
         <div>
-          <p><strong>Panels and instruments.</strong> Crying Suns (Alt Shift, 2019) and Deus Ex: Human Revolution (Eidos-Montréal, 2011) from the moodboard. FTL: Faster Than Light (Subset Games, 2012): a ship as a panel of systems. Duskers (Misfits Attic, 2016): dark derelicts seen only through feeds, the dark of The Crack. Highfleet (Konstantin Koshutin, 2021): a physical instrument deck. Objects in Space (Flat Earth Games, 2019): a flight-deck console as the whole interface. Alien: Isolation (Creative Assembly, 2014) and Signalis (rose-engine, 2022): retro-futurist screens that belong to the world.</p>
-          <p><strong>The radio and its hosts.</strong> Grand Theft Auto (Rockstar, from GTA III, 2001): stations with a character each, hosts talking over the music. Fallout (Bethesda, from Fallout 3, 2008): a radio host who comments on what you do. Coach Rocky and the Broadcaster come from here.</p>
+          <p><strong>Panels and instruments.</strong> Duskers (Misfits Attic, 2016): dark derelicts seen only through feeds, the terminal as the whole interface, the dark of The Crack. Objects in Space (Flat Earth Games, 2019): a flight-deck console as the game, every system a physical control. Signalis (rose-engine, 2022): retro-futurist screens that belong to the world, interface as world-building.</p>
+          <p><strong>The radio.</strong> GTA (Rockstar, from GTA III, 2001) and Fallout (Bethesda, from Fallout 3, 2008) for the concept: a radio with a personality, music that tells you something about the world. Outrun (Sega, 1986) and the Testarocca soundtrack for the feeling: driving music, forward motion, a horizon.</p>
         </div>
       </div>
     </div>
