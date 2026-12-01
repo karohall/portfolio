@@ -16,6 +16,602 @@
   <link rel="canonical" href="https://karohall.com/ex-profundo">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Share+Tech&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/project.css">
+  <style>
+    /* ============================================================
+       EX PROFUNDO — STRUCTURAL LAYOUT
+       Visual UI tokens deferred. These classes drive layout only.
+       ============================================================ */
+
+    :root {
+      /* Prototype badge progression: steel → cyan */
+      --p1: #5f656b;
+      --p2: #8b9196;
+      --p3: #c9ced2;
+      --p4: #34e6ff;
+      /* Insight amber: attention only */
+      --amber: #ffb43c;
+    }
+
+    /* Page wrapper — right-padded on wide screens to clear the depth gauge */
+    .xp-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-block: 0 120px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    @media (min-width: 1100px) {
+      .xp-wrap { padding-right: max(120px, env(safe-area-inset-right, 0px)); }
+    }
+
+    /* ---- Prototype badge ---- */
+    .pb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px 4px 7px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #0b0c0e;
+      background: var(--c, #5f656b);
+      border-radius: 2px;
+    }
+    .pb i   { font-style: normal; opacity: 0.75; }
+    .pb.p1  { --c: var(--p1); color: #fff; }
+    .pb.p2  { --c: var(--p2); }
+    .pb.p3  { --c: var(--p3); }
+    .pb.p4  { --c: var(--p4); }
+
+    /* ---- Image plate: positions the badge overlay ---- */
+    .plate {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .plate > .pb {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.6);
+      z-index: 1;
+    }
+    .plate img { display: block; width: 100%; height: auto; }
+
+    /* ---- Image row grids ---- */
+    .row          { display: grid; gap: clamp(8px, 1.5vw, 16px); }
+    .row figure   { margin: 0; display: grid; gap: 8px; min-width: 0; }
+    @media (min-width: 760px) {
+      .row.two          { grid-template-columns: 1fr 1fr; }
+      .row.three        { grid-template-columns: repeat(3, 1fr); }
+      .row.wide-narrow  { grid-template-columns: 1.6fr 1fr; align-items: start; }
+    }
+
+    /* ---- Section layers ---- */
+    .layer {
+      padding-top: clamp(80px, 10vw, 140px);
+      scroll-margin-top: 40px;
+    }
+    .layer > header {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      margin-bottom: clamp(20px, 3.5vw, 40px);
+    }
+    .layer > header .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .layer > header .depth-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+    .layer > header h2 {
+      font-size: clamp(28px, 5vw, 52px);
+      line-height: 1.05;
+      font-weight: 700;
+      margin: 0;
+    }
+    .layer .say {
+      font-size: 17px;
+      line-height: 1.65;
+      max-width: 64ch;
+      margin-bottom: clamp(20px, 3.5vw, 40px);
+    }
+    .layer h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: clamp(24px, 4vw, 48px) 0 clamp(12px, 2vw, 20px);
+    }
+    .layer blockquote {
+      margin: clamp(20px, 3.5vw, 40px) 0;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 500;
+      max-width: 44ch;
+      line-height: 1.4;
+    }
+    .layer blockquote cite {
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-style: normal;
+      opacity: 0.5;
+    }
+
+    /* ---- Figcaption ---- */
+    figcaption { font-size: 13px; opacity: 0.5; line-height: 1.5; }
+    figcaption .no { opacity: 1; font-weight: 500; }
+
+    /* ---- Insight callout ---- */
+    .insight {
+      border-left: 3px solid var(--amber);
+      padding: 4px 0 4px 18px;
+      display: grid;
+      gap: 6px;
+      max-width: 70ch;
+      margin-block: clamp(20px, 3vw, 36px);
+    }
+    .insight .ins-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--amber);
+    }
+    .insight p { font-size: 17px; margin: 0; }
+
+    /* ---- Four voices strip ---- */
+    .voices {
+      display: grid;
+      gap: 2px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-block: clamp(20px, 3vw, 36px);
+    }
+    @media (min-width: 760px) { .voices { grid-template-columns: repeat(4, 1fr); } }
+    .voices > div {
+      background: rgba(255,255,255,.04);
+      padding: 16px 18px 18px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+    .voices .v-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+    .voices b   { font-size: 15px; font-weight: 600; }
+    .voices q   { font-size: 14px; opacity: 0.6; quotes: "\201C" "\201D"; }
+
+    /* ---- Decision: lost directions faded, won marked ---- */
+    .decision { display: grid; gap: clamp(8px, 1.5vw, 16px); margin-block: clamp(20px, 3vw, 36px); }
+    .decision .lost { opacity: 0.4; }
+    .decision .won figcaption .chosen::after { content: " · chosen"; color: var(--p4); }
+
+    /* ---- Drift before/after slider ---- */
+    .compare {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      max-width: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .compare img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .compare .after   { clip-path: inset(0 0 0 var(--x, 50%)); }
+    .compare .seam {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: var(--x, 50%);
+      width: 2px;
+      background: var(--p4);
+      box-shadow: 0 0 10px var(--p4);
+      pointer-events: none;
+    }
+    .compare .pb          { position: absolute; top: 12px; }
+    .compare .pb.p3       { left: 12px; }
+    .compare .pb.p4       { right: 12px; }
+    .slider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      margin-bottom: clamp(16px, 3vw, 32px);
+    }
+    .slider label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      white-space: nowrap;
+    }
+    .slider input { flex: 1; accent-color: var(--p4); }
+
+    /* ---- Withdrawn items: hover to reveal ---- */
+    .withdrawn {
+      display: grid;
+      gap: 2px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-block: clamp(16px, 2.5vw, 28px);
+    }
+    .withdrawn > div {
+      background: rgba(255,255,255,.04);
+      padding: 14px 18px;
+      display: grid;
+      gap: 4px;
+    }
+    @media (min-width: 760px) {
+      .withdrawn > div { grid-template-columns: 220px 1fr; gap: 20px; align-items: baseline; }
+    }
+    .w-bar {
+      display: inline;
+      font-size: 15px;
+      font-weight: 600;
+      background: rgba(0,0,0,.85);
+      box-shadow: 0 0 0 3px rgba(0,0,0,.85);
+      transition: background .25s, box-shadow .25s;
+      cursor: default;
+    }
+    .withdrawn > div:hover .w-bar,
+    .w-bar:focus { background: transparent; box-shadow: 0 0 0 3px transparent; }
+    .withdrawn p { font-size: 15px; opacity: 0.6; margin: 0; }
+
+    /* ---- Made / credits ---- */
+    .made {
+      display: grid;
+      gap: 2px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-block: clamp(16px, 2.5vw, 28px);
+    }
+    @media (min-width: 760px) { .made { grid-template-columns: repeat(3, 1fr); } }
+    .made > div {
+      background: rgba(255,255,255,.04);
+      padding: 16px 18px;
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+    .made b { font-size: 15px; font-weight: 600; }
+    .made p { font-size: 14px; opacity: 0.6; margin: 0; }
+
+    /* ---- Lessons list ---- */
+    .lessons {
+      display: grid;
+      gap: 22px;
+      max-width: 70ch;
+      margin-block: clamp(20px, 3vw, 36px);
+    }
+    .lessons > div { display: grid; gap: 6px; }
+    .lessons .l-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.5;
+    }
+    .lessons p { font-size: 16px; margin: 0; }
+
+    /* ---- Redacted Core card ---- */
+    .core-card {
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      padding: 22px 24px;
+      display: grid;
+      gap: 10px;
+      max-width: 760px;
+      margin-bottom: clamp(20px, 3vw, 36px);
+    }
+    .core-card .c-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; }
+    .core-card .redacted { font-size: 14px; letter-spacing: 0.03em; line-height: 1.9; opacity: 0.6; }
+    .core-card .redacted s {
+      text-decoration: none;
+      background: rgba(0,0,0,.9);
+      color: transparent;
+      border-radius: 1px;
+      padding: 0 2px;
+    }
+    .disclaimer {
+      font-size: 13px;
+      opacity: 0.4;
+      max-width: 70ch;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 24px;
+    }
+
+    /* ---- Frenzy comparison strip ---- */
+    .strip {
+      display: grid;
+      gap: clamp(8px, 1.5vw, 14px);
+      margin-block: clamp(16px, 2.5vw, 28px);
+    }
+    @media (min-width: 760px) { .strip { grid-template-columns: repeat(3, 1fr); } }
+
+    /* ---- Shift recorder ---- */
+    .recorder {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 2px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-block: clamp(20px, 3vw, 36px);
+    }
+    .recorder > div {
+      background: rgba(255,255,255,.04);
+      padding: 14px 16px 16px;
+      display: grid;
+      gap: 4px;
+    }
+    .recorder b {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .recorder span {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    /* ---- Timeline ---- */
+    .timeline { padding-top: clamp(60px, 8vw, 110px); scroll-margin-top: 40px; }
+    .timeline-head { margin-bottom: clamp(16px, 3vw, 32px); }
+    .timeline-head h2 { font-size: clamp(22px, 3.5vw, 40px); font-weight: 700; margin: 0 0 8px; }
+    .timeline-head p { font-size: 16px; opacity: 0.6; max-width: 64ch; }
+
+    /* Axis */
+    .axis { position: relative; height: 66px; margin-bottom: 20px; }
+    .axis .rail { position: absolute; left: 0; right: 0; top: 22px; height: 2px; background: var(--border); }
+    .axis .seg { position: absolute; top: 14px; height: 18px; min-width: 10px; border-radius: 2px; }
+    .axis .seg.p1 { background: var(--p1); }
+    .axis .seg.p2 { background: var(--p2); }
+    .axis .seg.p3 { background: var(--p3); }
+    .axis .seg.p4 { background: var(--p4); }
+    .axis .seg.open { border-radius: 2px 0 0 2px; }
+    .axis .seg.open::after {
+      content: "";
+      position: absolute;
+      right: -9px; top: 0;
+      border: 9px solid transparent;
+      border-left-color: var(--p4);
+      border-right: 0;
+    }
+    .axis .gap {
+      position: absolute;
+      top: 14px;
+      height: 18px;
+      background: repeating-linear-gradient(135deg, var(--p3) 0 2px, transparent 2px 7px);
+      opacity: .45;
+    }
+    .axis .seg .n {
+      position: absolute;
+      top: -20px;
+      left: 0;
+      font-size: 11px;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .axis .seg.p1 .n { color: var(--p1); }
+    .axis .seg.p2 .n { color: var(--p2); left: auto; right: 0; }
+    .axis .seg.p3 .n { color: var(--p3); }
+    .axis .seg.p4 .n { color: var(--p4); }
+    .axis .date {
+      position: absolute;
+      top: 40px;
+      transform: translateX(-50%);
+      font-size: 11px;
+      opacity: .5;
+      white-space: nowrap;
+    }
+    .axis .date::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: -12px;
+      width: 1px; height: 8px;
+      background: rgba(255,255,255,.25);
+    }
+    .axis .date.first { transform: none; }
+    .axis .date.first::before { left: 0; }
+    .axis .date.last  { transform: translateX(-100%); }
+    .axis .date.last::before  { left: auto; right: 0; }
+
+    /* Prototype cards */
+    .p-cards {
+      display: grid;
+      gap: 14px;
+    }
+    @media (min-width: 860px) { .p-cards { grid-template-columns: repeat(4, 1fr); } }
+
+    .p-card {
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--c, var(--p1));
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 12px;
+      padding: 14px 14px 16px;
+      min-width: 0;
+    }
+    .p-card.p1 { --c: var(--p1); }
+    .p-card.p2 { --c: var(--p2); }
+    .p-card.p3 { --c: var(--p3); }
+    .p-card.p4 { --c: var(--p4); }
+    .p-card > .pb   { justify-self: start; }
+    .p-card .when   { font-size: 12px; opacity: .5; margin-top: -8px; }
+    .p-card .thumb  { border-radius: 3px; overflow: hidden; aspect-ratio: 4 / 3; }
+    .p-card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .p-card ul {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .p-card li { padding-left: 14px; position: relative; }
+    .p-card li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: .62em;
+      width: 6px; height: 2px;
+      background: var(--c);
+    }
+    .p-card .p-size { display: grid; gap: 6px; font-size: 12px; opacity: .5; }
+    .p-card .size-bar { height: 6px; background: rgba(0,0,0,.4); border-radius: 1px; }
+    .p-card .size-bar i { display: block; height: 100%; width: var(--w); background: var(--c); border-radius: 1px; }
+    .p-card .p-mile {
+      font-size: 13px;
+      opacity: .5;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: grid;
+      gap: 4px;
+    }
+    .p-card .p-mile b { opacity: 1; font-weight: 500; }
+    .p-card .p-link { font-size: 12px; letter-spacing: .06em; text-decoration: none; color: var(--c); }
+    .p-card .p-link:hover { text-decoration: underline; }
+
+    /* ---- Top progress bar (mobile) ---- */
+    .topbar {
+      position: fixed;
+      left: 0; right: 0;
+      top: env(safe-area-inset-top, 0px);
+      height: 3px;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .topbar i { display: block; height: 100%; width: 0; background: var(--p4); }
+    @media (min-width: 1100px) { .topbar { display: none; } }
+
+    /* ---- Depth gauge (desktop) ---- */
+    .gauge {
+      position: fixed;
+      right: max(28px, env(safe-area-inset-right, 0px));
+      top: 50%;
+      transform: translateY(-50%);
+      height: min(62vh, 560px);
+      width: 64px;
+      display: none;
+      z-index: 10;
+      pointer-events: none;
+    }
+    @media (min-width: 1100px) { .gauge { display: block; } }
+    .gauge .g-read {
+      position: absolute;
+      top: -46px; right: 0;
+      min-width: 64px;
+      padding: 5px 8px;
+      text-align: right;
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .gauge .g-read small { font-size: 10px; font-weight: 500; margin-left: 2px; opacity: .5; }
+    .gauge .tube {
+      position: absolute;
+      right: 22px;
+      top: 0; bottom: 0;
+      width: 18px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .gauge .fill {
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: var(--p, 0%);
+      background: linear-gradient(180deg, var(--p1), var(--p4));
+    }
+    .gauge.drifting .fill { background: linear-gradient(180deg, #2a3f6b, #a993d6); }
+    .gauge .tick { position: absolute; right: 0; width: 18px; height: 1px; background: rgba(255,255,255,.18); }
+    .gauge .g-lbl {
+      position: absolute;
+      right: 46px;
+      transform: translateY(-50%);
+      font-size: 10px;
+      letter-spacing: .06em;
+      white-space: nowrap;
+      opacity: .5;
+      font-weight: 500;
+    }
+    .gauge .g-lbl.on { opacity: 1; color: var(--p4); }
+    .gauge .you {
+      position: absolute;
+      right: 16px;
+      width: 30px; height: 4px;
+      top: var(--p, 0%);
+      transform: translateY(-50%);
+      background: #fff;
+      transition: top .1s linear;
+    }
+
+    /* ---- Surface / hero ---- */
+    .surface { padding-top: 72px; }
+    .surface .s-cat {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: .5;
+      margin-bottom: 12px;
+    }
+    .surface h1 {
+      font-size: clamp(32px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -.01em;
+      margin: 0 0 16px;
+    }
+    .surface .lede {
+      font-size: clamp(18px, 2.4vw, 24px);
+      font-weight: 500;
+      max-width: 36ch;
+      line-height: 1.4;
+      margin-bottom: clamp(16px, 3vw, 32px);
+    }
+    .surface .hero-img {
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: clamp(20px, 3vw, 36px);
+    }
+    .surface .hero-img img { display: block; width: 100%; height: auto; }
+    .surface .say {
+      font-size: 17px;
+      line-height: 1.65;
+      max-width: 64ch;
+      margin-top: clamp(16px, 2.5vw, 28px);
+    }
+
+    /* ---- End section ---- */
+    .xp-end {
+      padding-top: 80px;
+      display: grid;
+      gap: 14px;
+      justify-items: start;
+    }
+    .xp-end p { opacity: .5; }
+  </style>
 </head>
 <body>
 
@@ -39,355 +635,629 @@
     <span class="current">ASS2ROID: Ex Profundo</span>
   </div>
 
-  <div class="project-hero">
-    <p class="project-category reveal">Game Design &amp; Development, 2026</p>
-    <h1 class="reveal reveal-d1">ASS2ROID: Ex Profundo</h1>
-    <p class="project-tagline reveal reveal-d2">A browser game about digging deep into Korova Rock, getting stronger on Milk+ and risking your sanity for the secrets in the strata.</p>
-    <div class="project-meta reveal reveal-d3">
-      <div class="meta-item">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Solo Designer &amp; Developer</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Tools</span>
-        <span class="meta-value">Plain JavaScript and Canvas, Claude Code, Adobe Illustrator, Suno, ElevenLabs</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Platform</span>
-        <span class="meta-value">itch.io</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Year</span>
-        <span class="meta-value">2026</span>
-      </div>
-    </div>
-  </div>
+  <!-- Mobile progress bar -->
+  <div class="topbar" aria-hidden="true"><i id="topfill"></i></div>
 
-  <nav class="page-nav" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0 clamp(24px,8vw,160px);display:flex;gap:clamp(16px,3vw,40px);overflow-x:auto;scrollbar-width:none;white-space:nowrap;">
-    <a href="#overview" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Overview</a>
-    <a href="#game" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">The game</a>
-    <a href="#process" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Process</a>
-    <a href="#interface" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Interface: P4</a>
-    <a href="#reflection" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Reflection</a>
-    <a href="#lineage" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Lineage</a>
+  <!-- Desktop depth gauge -->
+  <nav class="gauge" id="gauge" aria-hidden="true">
+    <div class="g-read" id="g-read">0<small>m</small></div>
+    <div class="tube">
+      <div class="fill"></div>
+      <i class="tick" style="top:24.9%"></i>
+      <i class="tick" style="top:49.7%"></i>
+      <i class="tick" style="top:74.6%"></i>
+    </div>
+    <span class="g-lbl" data-for="surface"  style="top:0%">Surface</span>
+    <span class="g-lbl" data-for="regolith" style="top:12%">P1</span>
+    <span class="g-lbl" data-for="shaker"   style="top:37%">P2</span>
+    <span class="g-lbl" data-for="chrome"   style="top:62%">P3</span>
+    <span class="g-lbl" data-for="crack"    style="top:87%">P4</span>
+    <span class="g-lbl" data-for="core"     style="top:100%">▼</span>
+    <i class="you"></i>
   </nav>
 
-  <div class="project-content">
+  <main class="xp-wrap">
 
-    <div class="reveal" style="margin-bottom:clamp(40px,6vw,72px);padding-top:clamp(40px,6vw,72px);">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-        <img src="/images/ex-profundo/p4-frenzy.webp" alt="ASS2ROID: Ex Profundo — Frenzy state at Regolith Prime, screen tilted, digging power doubled" style="width:100%;border-radius:2px;display:block;">
-        <img src="/images/ex-profundo/p4-crack.webp" alt="ASS2ROID: Ex Profundo — The Crack at 531m: bioluminescent, Crack Spores glowing" style="width:100%;border-radius:2px;display:block;">
+    <!-- ============================================================
+         SURFACE
+         ============================================================ -->
+    <section class="surface" id="surface" data-from="0" data-to="0">
+      <p class="s-cat">Case study · Game design &amp; development · Oct–Dec 2026</p>
+      <h1>ASS2ROID:<br>Ex Profundo</h1>
+      <p class="lede">A browser game about digging into Korova Rock, drinking suspicious protein shakes, and the paperwork around both.</p>
+
+      <div class="hero-img">
+        <div class="plate">
+          <img src="/images/ex-profundo/p4-crack.webp"
+               alt="The Crack at 531m: bioluminescent spores, Candygirl colour cast, the cockpit interface"
+               width="1600" height="900">
+          <span class="pb p4">Prototype 4</span>
+        </div>
       </div>
-    </div>
 
-    <!-- OVERVIEW -->
-    <div id="overview" class="content-block reveal">
-      <p class="content-label">Overview</p>
-      <h2>A solo game project, designed and built from scratch in six weeks.</h2>
-      <p>ASS2ROID: Ex Profundo is a browser game built on the ASS2ROID universe, the same fictional mining asteroid that generated a cinematic trailer, an ad campaign and a guidebook for the Borderland festival. You play a prospector on Korova Rock: dig through five strata, mix Milk+ energy drinks to drill harder, find the secrets in the layers and choose how deep to go.</p>
-      <p>Started 20 October 2026. Four prototypes in about six weeks, ~450 commits. The goal was to prove that I can both build a game and design a coherent, documented interface for it.</p>
-    </div>
+      <div class="recorder" role="list" aria-label="The shift, in numbers">
+        <div role="listitem"><b>6</b><span>weeks, idea to cockpit</span></div>
+        <div role="listitem"><b>4</b><span>prototypes, all playable</span></div>
+        <div role="listitem"><b>457</b><span>commits</span></div>
+        <div role="listitem"><b>14:00</b><span>minutes, a full run</span></div>
+        <div role="listitem"><b>0</b><span>lyrics written by AI</span></div>
+      </div>
 
-    <!-- THE GAME -->
-    <div id="game" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
-      <p class="content-label">The game</p>
-      <h2>Dig through five strata, mix Milk+, go deeper. The radio has to be on.</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;margin-top:clamp(24px,3vw,40px);">
+      <p class="say">You are a prospector on Korova Rock. Dig through four strata with the arrow keys, pick up ingredients, mix Milk+ energy drinks at the shake station. Each drink pushes a dosage meter toward Frenzy or Stillness, multiplied by how fast you drink. Frenzy doubles digging power. Stillness doubles every find. Sealed finds only open in altered states. The drill only works while the radio plays. The game can't be lost: a broken drill leaves a slower pickaxe and a tape deck.</p>
+    </section>
+
+    <!-- ============================================================
+         TIMELINE
+         ============================================================ -->
+    <section class="timeline" id="timeline" data-from="0" data-to="0">
+      <div class="timeline-head">
+        <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin-bottom:12px;">The process · 20 October to now</div>
+        <h2>Four prototypes</h2>
+        <p>Each prototype was a playable game, kept as it was. Below: how long each took, what it added, how big the codebase had become.</p>
+      </div>
+
+      <div class="axis" role="img" aria-label="Timeline: P1 on 20 Oct, P2 from 21–25 Oct, P3 from 29 Oct to 15 Nov with a break, P4 from 15 Nov ongoing">
+        <div class="rail"></div>
+        <div class="seg p1" style="left:0%;width:2.4%"><span class="n">P1</span></div>
+        <div class="seg p2" style="left:2.4%;width:9.5%"><span class="n">P2</span></div>
+        <div class="seg p3" style="left:21.4%;width:4.8%"><span class="n">P3</span></div>
+        <div class="gap"    style="left:26.2%;width:28.6%"></div>
+        <div class="seg p3" style="left:54.8%;width:7.1%"></div>
+        <div class="seg p4 open" style="left:61.9%;width:36%"><span class="n">P4 · in progress</span></div>
+        <span class="date first" style="left:0%">20 Oct</span>
+        <span class="date"       style="left:28.6%">1 Nov</span>
+        <span class="date"       style="left:61.9%">15 Nov</span>
+        <span class="date last"  style="left:100%">1 Dec</span>
+      </div>
+
+      <div class="p-cards">
+        <article class="p-card p1">
+          <span class="pb p1">Prototype 1</span>
+          <div class="when">20 Oct · one evening</div>
+          <div class="thumb">
+            <img src="/images/ex-profundo/p1-frenzy.png" alt="Prototype 1 — first Frenzy state" loading="lazy" width="1600" height="1200">
+          </div>
+          <ul>
+            <li>Arrow-key canvas digging</li>
+            <li>Dosage meter and Frenzy</li>
+            <li>Milk+ with four drink types</li>
+            <li>The hint bar</li>
+          </ul>
+          <div class="p-size">
+            <span><b>438</b> lines · 1 layer</span>
+            <div class="size-bar" style="--w:12%"><i></i></div>
+          </div>
+          <div class="p-mile">
+            <span><b>First playtest,</b> the same evening</span>
+            <a class="p-link" href="#regolith">Regolith Prime ↓</a>
+          </div>
+        </article>
+
+        <article class="p-card p2">
+          <span class="pb p2">Prototype 2</span>
+          <div class="when">21–25 Oct · v2, 2.1, 2.2</div>
+          <div class="thumb">
+            <img src="/images/ex-profundo/p2-stillness.png" alt="Prototype 2 — Stillness state: colours drained to violet" loading="lazy" width="1600" height="1200">
+          </div>
+          <ul>
+            <li>The radio: three stations</li>
+            <li>Stillness and the dose window</li>
+            <li>Three layers, the Drift</li>
+            <li>Two endings</li>
+          </ul>
+          <div class="p-size">
+            <span><b>1,117</b> lines · 3 layers</span>
+            <div class="size-bar" style="--w:31%"><i></i></div>
+          </div>
+          <div class="p-mile">
+            <span><b>On itch.io</b> for testers, 25 Oct</span>
+            <a class="p-link" href="#shaker">The Shaker Strata ↓</a>
+          </div>
+        </article>
+
+        <article class="p-card p3">
+          <span class="pb p3">Prototype 3</span>
+          <div class="when">29 Oct–15 Nov · a break between</div>
+          <div class="thumb">
+            <img src="/images/ex-profundo/p3-crack.png" alt="Prototype 3 — The Crack in darkness with bioluminescent spores" loading="lazy" width="1600" height="1200">
+          </div>
+          <ul>
+            <li>Original music, three stations</li>
+            <li>The secret menu, 14 archive finds</li>
+            <li>The Crack's dark</li>
+            <li>Drift as painted sequence</li>
+          </ul>
+          <div class="p-size">
+            <span><b>2,180</b> lines · 4 layers</span>
+            <div class="size-bar" style="--w:61%"><i></i></div>
+          </div>
+          <div class="p-mile">
+            <span><b>"The radio teaches you things,"</b> 14 Nov</span>
+            <a class="p-link" href="#chrome">The Chrome Vein ↓</a>
+          </div>
+        </article>
+
+        <article class="p-card p4">
+          <span class="pb p4">Prototype 4</span>
+          <div class="when">15 Nov → now · in progress</div>
+          <div class="thumb">
+            <img src="/images/ex-profundo/p4-frenzy.webp" alt="Prototype 4 — the Gunmetal cockpit in Frenzy at Regolith Prime" loading="lazy" width="1600" height="900">
+          </div>
+          <ul>
+            <li>The cockpit and its design system</li>
+            <li>The wordmark</li>
+            <li>The painted Drift</li>
+            <li>Bigger dosage meter</li>
+          </ul>
+          <div class="p-size">
+            <span><b>3,589</b> lines · 4 layers</span>
+            <div class="size-bar" style="--w:100%"><i></i></div>
+          </div>
+          <div class="p-mile">
+            <span><b>Full run in 14 minutes,</b> 16 Nov · itch build, 30 Nov</span>
+            <a class="p-link" href="#crack">The Crack ↓</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LAYER 1 — REGOLITH PRIME
+         ============================================================ -->
+    <section class="layer" id="regolith" data-from="0" data-to="177">
+      <header>
+        <div class="meta">
+          <span class="pb p1">Prototype 1 <i>· 20 Oct</i></span>
+          <span class="depth-label">Layer 1 · <strong>0–177 m</strong></span>
+        </div>
+        <h2>Regolith Prime</h2>
+      </header>
+
+      <p class="say">The whole game was there on the first evening: dig, collect, mix, drink, risk. Everything after is depth.</p>
+
+      <div class="row two">
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/p1-start-screen.png"
+                 alt="Prototype 1 — start screen: minimal, plain monospace, begin shift"
+                 loading="lazy" width="1600" height="1200">
+            <span class="pb p1">Prototype 1</span>
+          </div>
+          <figcaption><span class="no">Start screen, day one.</span> Check engine light. Ignore that it is on.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/p1-frenzy.png"
+                 alt="Prototype 1 — Frenzy: shaft tilted, sealed find opening, screen shaking"
+                 loading="lazy" width="1600" height="1200">
+            <span class="pb p1">Prototype 1</span>
+          </div>
+          <figcaption><span class="no">First Frenzy state.</span> The shaft tilts, a seam opens, Artefact 1 comes out.</figcaption>
+        </figure>
+      </div>
+
+      <div class="insight">
+        <div class="ins-label">First playtest</div>
+        <p>I got a bit obsessed: the Frenzy kept me mixing. Without the hint bar I was stuck at the surface. It became the ground rule: every screen shows its way on and its way out.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LAYER 2 — THE SHAKER STRATA
+         ============================================================ -->
+    <section class="layer" id="shaker" data-from="177" data-to="354">
+      <header>
+        <div class="meta">
+          <span class="pb p2">Prototype 2 <i>· 21–25 Oct</i></span>
+          <span class="depth-label">Layer 2 · <strong>177–354 m</strong></span>
+        </div>
+        <h2>The Shaker Strata</h2>
+      </header>
+
+      <p class="say">Systems with a personality. Nothing on Korova Rock runs without a soundtrack: the drill only works while the radio plays, and each station does something different. The dose window turns a warning into a push-your-luck rule.</p>
+
+      <div class="row wide-narrow">
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/p2-layer-cleared.png"
+                 alt="Prototype 2 — layer cleared screen with strata progress"
+                 loading="lazy" width="1600" height="1200">
+            <span class="pb p2">Prototype 2</span>
+          </div>
+          <figcaption><span class="no">Layer cleared.</span> Three strata now. Navigation between them.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/p2-stillness.png"
+                 alt="Prototype 2 — Stillness state: everything drained to violet"
+                 loading="lazy" width="1600" height="1200">
+            <span class="pb p2">Prototype 2</span>
+          </div>
+          <figcaption><span class="no">Stillness.</span> The scale's last word grows into a whole line.</figcaption>
+        </figure>
+      </div>
+
+      <div class="insight">
+        <div class="ins-label">A rule that stuck</div>
+        <p>The radio teaches you things. The secret recipes are hidden in the songs, so listening is a way to play.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LAYER 3 — THE CHROME VEIN
+         ============================================================ -->
+    <section class="layer" id="chrome" data-from="354" data-to="531">
+      <header>
+        <div class="meta">
+          <span class="pb p3">Prototype 3 <i>· 29 Oct–15 Nov</i></span>
+          <span class="depth-label">Layer 3 · <strong>354–531 m</strong></span>
+        </div>
+        <h2>The Chrome Vein</h2>
+      </header>
+
+      <p class="say">The world filled in: original music, a secret menu, an archive, the dark, two endings. And a rule for the story: it is never explained, only overheard. Four voices, each with its own channel and its own bias.</p>
+
+      <div class="voices" role="list">
+        <div role="listitem">
+          <span class="v-label">The Field Guide</span>
+          <b>Kroeber Foundation</b>
+          <q>Recovered under conditions the Kroeber Foundation does not endorse.</q>
+        </div>
+        <div role="listitem">
+          <span class="v-label">The public log</span>
+          <b>Belt Authority</b>
+          <q>Blasting permit: pending.</q>
+        </div>
+        <div role="listitem">
+          <span class="v-label">Three stations</span>
+          <b>The radio</b>
+          <q>Nothing on Korova Rock runs without a soundtrack.</q>
+        </div>
+        <div role="listitem">
+          <span class="v-label">Scratched in the rock</span>
+          <b>Whoever was here</b>
+          <q>Duo di whey… una di powder.</q>
+        </div>
+      </div>
+
+      <div class="row three">
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/p3-regolith.png"
+                 alt="Prototype 3 — Regolith Prime: radio and panels arriving"
+                 loading="lazy" width="1600" height="1200">
+            <span class="pb p3">Prototype 3</span>
+          </div>
+          <figcaption><span class="no">Regolith Prime.</span> Interface arrives progressively as the shift unfolds.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/p3-crack.png"
+                 alt="Prototype 3 — The Crack in darkness, bioluminescent spores glowing"
+                 loading="lazy" width="1600" height="1200">
+            <span class="pb p3">Prototype 3</span>
+          </div>
+          <figcaption><span class="no">The Crack.</span> Void FM listeners report seeing further.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/p3-core.png"
+                 alt="Prototype 3 — the Core ending: challenge coin, 712m"
+                 loading="lazy" width="1600" height="1200">
+            <span class="pb p3">Prototype 3</span>
+          </div>
+          <figcaption><span class="no">The Core.</span> What you found here is redacted by the Belt Authority.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LAYER 4 — THE CRACK
+         ============================================================ -->
+    <section class="layer" id="crack" data-from="531" data-to="712">
+      <header>
+        <div class="meta">
+          <span class="pb p4">Prototype 4 <i>· 15 Nov → now</i></span>
+          <span class="depth-label">Layer 4 · <strong>531–712 m</strong></span>
+        </div>
+        <h2>The Crack</h2>
+      </header>
+
+      <p class="say">The interface, in the dark. Prototype 4 rebuilt every screen as the rover's cockpit. It went moodboard, then directions, then a design system, and only then the real game — applied branch by branch.</p>
+
+      <h3>Directions</h3>
+
+      <div class="decision">
+        <div class="row three lost">
+          <figure>
+            <div class="plate">
+              <img src="/images/ex-profundo/ds-mockup-1-comic.png"
+                   alt="Direction: Comic ink, hand-drawn control panel feel"
+                   loading="lazy" width="1600" height="1000">
+              <span class="pb p4">P4 <i>· design</i></span>
+            </div>
+            <figcaption><span class="no">Comic ink.</span></figcaption>
+          </figure>
+          <figure>
+            <div class="plate">
+              <img src="/images/ex-profundo/ds-mockup-2a-instrument.png"
+                   alt="Direction: Instrument-grade, Braun hardware, hairline rules"
+                   loading="lazy" width="1600" height="1000">
+              <span class="pb p4">P4 <i>· design</i></span>
+            </div>
+            <figcaption><span class="no">Instrument grade.</span></figcaption>
+          </figure>
+          <figure>
+            <div class="plate">
+              <img src="/images/ex-profundo/ds-mockup-2b-crt.webp"
+                   alt="Direction: Retro-futurist CRT, phosphor green on black"
+                   loading="lazy" width="1600" height="1000">
+              <span class="pb p4">P4 <i>· design</i></span>
+            </div>
+            <figcaption><span class="no">Retro CRT.</span> Withdrawn. Too green.</figcaption>
+          </figure>
+        </div>
+        <figure class="won">
+          <div class="plate">
+            <img src="/images/ex-profundo/ds-mockup-2d-identity.webp"
+                 alt="The Gunmetal direction: neutral cold steel, one glow colour for act now"
+                 loading="lazy" width="1600" height="1000">
+            <span class="pb p4">P4 <i>· design</i></span>
+          </div>
+          <figcaption><span class="no chosen">Gunmetal.</span> Neutral cold steel, one glow for "act now".</figcaption>
+        </figure>
+      </div>
+
+      <h3>Type and the wordmark</h3>
+
+      <div class="row two">
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/ds-mockup-2c-editorial.png"
+                 alt="Typeface options tried on the game's own words"
+                 loading="lazy" width="1600" height="1000">
+            <span class="pb p4">P4 <i>· design</i></span>
+          </div>
+          <figcaption><span class="no">Typefaces.</span> Tried on the game's own lines. Chakra Petch for what counts, Inter for sentences, IBM Plex for small print.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/ds-shake-keys.png"
+                 alt="Shake and drink keys: backlit keycap, every state, with the live Milk+ menu"
+                 loading="lazy" width="1600" height="1000">
+            <span class="pb p4">P4 <i>· design</i></span>
+          </div>
+          <figcaption><span class="no">Shake key.</span> Two hardware directions: backlit keycap and annunciator push-button.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Instruments</h3>
+
+      <div class="decision">
+        <figure class="lost">
+          <div class="plate">
+            <img src="/images/ex-profundo/ds-dosage-sweep.png"
+                 alt="Dosage meter as a sweep gauge instrument: five states from balanced to Frenzy and Stillness"
+                 loading="lazy" width="1600" height="1000">
+            <span class="pb p4">P4 <i>· design</i></span>
+          </div>
+          <figcaption><span class="no">Three meters.</span> Sweep gauge, tachometer, level meter.</figcaption>
+        </figure>
+        <figure class="won">
+          <div class="plate">
+            <img src="/images/ex-profundo/ds-dosage-cluster.png"
+                 alt="Dosage meter as a car instrument cluster with a weighted arc needle — chosen"
+                 loading="lazy" width="1600" height="1000">
+            <span class="pb p4">P4 <i>· design</i></span>
+          </div>
+          <figcaption><span class="no chosen">The car cluster.</span> A deep dial, the word that says where you are, Next drink in the corner.</figcaption>
+        </figure>
+      </div>
+
+      <h3>One source of truth</h3>
+
+      <div class="row two">
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/ds-design-system-rules.png"
+                 alt="Design system rules: one style per job"
+                 loading="lazy" width="1600" height="1000">
+            <span class="pb p4">P4 <i>· design</i></span>
+          </div>
+          <figcaption><span class="no">Rules.</span> One style per job. Written 26 Nov — where an older section disagrees, this wins.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/ds-colour-tokens.png"
+                 alt="Colour tokens with contrast ratios"
+                 loading="lazy" width="1600" height="1000">
+            <span class="pb p4">P4 <i>· design</i></span>
+          </div>
+          <figcaption><span class="no">Colour tokens.</span> With contrast ratios.</figcaption>
+        </figure>
+      </div>
+
+      <blockquote>Raised is pressed, sunken is read. Cyan is on, amber is attention.<cite>The two base rules of the cockpit</cite></blockquote>
+
+      <div class="insight">
+        <div class="ins-label">What went wrong, and back</div>
+        <p>I started deviating from the design system one small decision at a time, until every panel spoke its own dialect. The way back was one source of truth: a rule sheet and a type table, every new idea checked against them instead of memory.</p>
+      </div>
+
+      <h3>The result</h3>
+
+      <figure>
+        <div class="plate">
+          <img src="/images/ex-profundo/p4-frenzy.webp"
+               alt="Prototype 4 in Frenzy at Regolith Prime: the Gunmetal cockpit with the Milk+ menu, dosage meter and radio"
+               loading="lazy" width="1600" height="900">
+          <span class="pb p4">Prototype 4</span>
+        </div>
+        <figcaption><span class="no">Regolith Prime, in the cockpit.</span> The same first layer as Prototype 1, a Strength drunk, the meter at We see you.</figcaption>
+      </figure>
+
+      <h3>The same Frenzy, three times</h3>
+
+      <div class="strip">
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/p1-frenzy.png"
+                 alt="Frenzy in Prototype 1" loading="lazy" width="1600" height="1200">
+            <span class="pb p1">Prototype 1</span>
+          </div>
+          <figcaption><span class="no">20 Oct</span></figcaption>
+        </figure>
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/p3-regolith.png"
+                 alt="Prototype 3 state" loading="lazy" width="1600" height="1200">
+            <span class="pb p3">Prototype 3</span>
+          </div>
+          <figcaption><span class="no">15 Nov</span></figcaption>
+        </figure>
+        <figure>
+          <div class="plate">
+            <img src="/images/ex-profundo/p4-crack.webp"
+                 alt="Prototype 4 — the Gunmetal cockpit" loading="lazy" width="1600" height="900">
+            <span class="pb p4">Prototype 4</span>
+          </div>
+          <figcaption><span class="no">Now</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         THE DRIFT
+         ============================================================ -->
+    <section class="layer" id="drift" data-drift>
+      <header>
+        <div class="meta">
+          <span class="pb p3">Prototype 3</span>
+          <span class="pb p4">Prototype 4</span>
+          <span class="depth-label">Off the scale · Calm on top of Stillness</span>
+        </div>
+        <h2>The Drift</h2>
+      </header>
+
+      <p class="say">Drink a Calm while everything is already still, and the shaft lets go. The prospector drifts out into space for one whole song. A soft ending, and the place the craft went furthest: from a grey-box star field to painted watercolour.</p>
+
+      <div class="compare" id="compare" style="--x:50%">
+        <img src="/images/ex-profundo/p3-drift.png"
+             alt="The Drift in Prototype 3: a black star field, one galaxy"
+             loading="lazy" width="1600" height="1200">
+        <img class="after"
+             src="/images/ex-profundo/p4-drift-space.webp"
+             alt="The Drift in Prototype 4: painted planets, galaxies, the radio below"
+             loading="lazy" width="1600" height="900">
+        <span class="seam" aria-hidden="true"></span>
+        <span class="pb p3">Prototype 3</span>
+        <span class="pb p4">Prototype 4</span>
+      </div>
+      <div class="slider">
+        <label for="cmp">Compare</label>
+        <input id="cmp" type="range" min="0" max="100" value="50">
+      </div>
+
+      <figure>
+        <div class="plate">
+          <img src="/images/ex-profundo/ds-drift-art.webp"
+               alt="Drift asset sheet: painted planets, moons and celestial events"
+               loading="lazy" width="1600" height="1000">
+          <span class="pb p4">P4 <i>· art</i></span>
+        </div>
+        <figcaption><span class="no">The Drift's bodies.</span> Wet-in-wet planets, moons and celestial events. Watercolour painted assets alongside code-only ones (the stars, the UFO). Easter eggs and a high nerd index.</figcaption>
+      </figure>
+
+      <blockquote>CONTACT LOST. You let go of the Rock and drifted out into the vast nothingness of space. It was very quiet. It was not unpleasant.<cite>The Drift's end card</cite></blockquote>
+    </section>
+
+    <!-- ============================================================
+         THE CORE
+         ============================================================ -->
+    <section class="layer" id="core" data-from="712" data-to="712">
+      <header>
+        <div class="meta">
+          <span class="depth-label">The Core · <strong>712 m</strong> · Redacted by the Belt Authority</span>
+        </div>
+        <h2>The Core</h2>
+      </header>
+
+      <div class="core-card">
+        <div class="c-label">KR-1 E · The Core</div>
+        <p class="redacted"><s>█████ ███</s> <s>████████</s> <s>██</s> <s>███ ████</s>. <s>████████ ████</s> <s>██</s>.</p>
+        <p style="font-size:13px;opacity:.5;">The Foundation has declassified the following. It does not endorse them.</p>
+      </div>
+
+      <div class="lessons">
         <div>
-          <p><strong>Core loop:</strong> you dig with the arrow keys, pick up ingredients and mix Milk+ energy drinks at the shake station. Movement is the mechanic. The game can't be lost: a broken drill leaves a slower pickaxe and a tape deck.</p>
-          <p><strong>Dosage:</strong> each drink pushes a balance meter toward Frenzy or Stillness, multiplied by how quickly you drink (×1, ×1.5, ×2, ×3). Frenzy doubles digging power and tilts the screen. Stillness slows everything and doubles every find. Sealed finds only open in altered states.</p>
-          <p><strong>Radio:</strong> three stations, original music, one jingle and slogan each. The Pump Zone speeds up digging, Disco Gravitas speeds up mixing, Void FM gives night vision in The Crack. No DJ voice: the music carries the personality.</p>
-        </div>
-        <div style="display:grid;gap:clamp(8px,1.5vw,16px);">
-          <img src="/images/ex-profundo/ds-shake-keys.png" alt="Shake and drink keys: backlit keycap in every state, the Milk+ menu live beside it" style="width:100%;display:block;border-radius:2px;">
-          <img src="/images/ex-profundo/ds-dosage-cluster-2.png" alt="Dosage meter: all five states shown — balanced through Frenzy and Stillness" style="width:100%;display:block;border-radius:2px;">
-        </div>
-      </div>
-    </div>
-
-    <div class="pull-quote reveal">
-      <p>"CONTACT LOST. You let go of the Rock and drifted out into the vast nothingness of space. It was very quiet. It was not unpleasant."</p>
-    </div>
-
-    <div class="content-grid reveal" style="align-items:start;margin-top:clamp(56px,8vw,96px);margin-bottom:clamp(56px,8vw,96px);">
-      <div class="content-block">
-        <p class="content-label">The Drift</p>
-        <h2>A second ending. Drink a Calm while already in Stillness and the shaft lets go.</h2>
-        <p>The prospector drifts out into space for a whole song, Stella's Show. It's a four-minute sequence: watercolour planets, moons and celestial events alongside code-generated stars and a UFO. Navy-teal washes, wet-in-wet painting, auroras and a sunrise. There's nothing to do but watch, and steer gently with the arrows. The lore index is high.</p>
-        <p>It is signposted but never accidental. It ends: "It was very quiet. It was not unpleasant."</p>
-      </div>
-      <div>
-        <img src="/images/ex-profundo/p4-drift-space.webp" alt="ASS2ROID: Ex Profundo — The Drift: the prospector floating in space, planets and the UFO passing by, Stella's Show on the radio" style="width:100%;display:block;border-radius:2px;margin-bottom:clamp(8px,1.5vw,16px);">
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-drift-art.webp" alt="Drift asset sheet: planets, moons and celestial events — watercolour painted and code-generated, on a deep navy background" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:8px;">Planets, moons and celestial events. Watercolour painted assets alongside code-only ones (the stars, the UFO). Easter eggs and a high nerd index.</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <!-- PROCESS -->
-    <div id="process" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
-      <p class="content-label">Process</p>
-      <h2>Four prototypes. 450 commits. Six weeks.</h2>
-    </div>
-
-    <div class="reveal" style="display:grid;gap:clamp(48px,7vw,88px);margin-top:clamp(32px,4vw,56px);">
-
-      <!-- P1 -->
-      <div>
-        <div style="display:flex;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(12px,2vw,20px);">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;white-space:nowrap;">P1 / 20 Oct</p>
-          <h3 style="font-size:clamp(15px,1.6vw,18px);margin:0;font-weight:600;">Does the core feel work?</h3>
-        </div>
-        <div style="display:grid;gap:10px;border-left:2px solid var(--border);padding-left:clamp(16px,2.5vw,24px);margin-bottom:clamp(20px,3vw,32px);">
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--blue);">Added</span>
-            <p style="font-size:14px;opacity:0.8;margin:0;">Arrow-key canvas digging, dosage meter, Frenzy state, Milk+ with four drink types — all working by end of day one</p>
-          </div>
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.35;">Removed</span>
-            <p style="font-size:14px;opacity:0.4;margin:0;">Click-based DOM version</p>
-          </div>
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.5;">Learned</span>
-            <p style="font-size:14px;opacity:0.75;margin:0;font-style:italic;">Clicking reduced digging to a button press. Moving through actual rock held attention. The core feel works.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p1-start-screen.png" alt="Prototype 1 — start screen: minimal, the game named, begin shift" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Start screen, day one</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p1-frenzy.png" alt="Prototype 1 — first Frenzy state: shaft tilted, sealed find opening" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">First Frenzy state</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- P2 -->
-      <div>
-        <div style="display:flex;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(12px,2vw,20px);">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;white-space:nowrap;">P2 / 21–25 Oct</p>
-          <h3 style="font-size:clamp(15px,1.6vw,18px);margin:0;font-weight:600;">How much can fit in one week?</h3>
-        </div>
-        <div style="display:grid;gap:10px;border-left:2px solid var(--border);padding-left:clamp(16px,2.5vw,24px);margin-bottom:clamp(20px,3vw,32px);">
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--blue);">Added</span>
-            <p style="font-size:14px;opacity:0.8;margin:0;">Three strata, Stillness state, the Drift, two endings, radio and Field Guide — first itch.io build, 70 commits</p>
-          </div>
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.35;">Removed</span>
-            <p style="font-size:14px;opacity:0.4;margin:0;">Tiredness mechanic: existed only to give Stamina a purpose</p>
-          </div>
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.5;">Learned</span>
-            <p style="font-size:14px;opacity:0.75;margin:0;font-style:italic;">Stamina works better as a buffer than a resource to manage. One rule fewer.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p2-layer-cleared.png" alt="Prototype 2 — layer cleared: strata progress shown, journey to Layer 2" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Layer cleared screen — strata navigation added</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p2-stillness.png" alt="Prototype 2 — Stillness state: colours drained to violet, everything slowed" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Stillness state — added this prototype</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- P3 -->
-      <div>
-        <div style="display:flex;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(12px,2vw,20px);">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;white-space:nowrap;">P3 / 29 Oct – 15 Nov</p>
-          <h3 style="font-size:clamp(15px,1.6vw,18px);margin:0;font-weight:600;">Does the world hold up?</h3>
-        </div>
-        <div style="display:grid;gap:10px;border-left:2px solid var(--border);padding-left:clamp(16px,2.5vw,24px);margin-bottom:clamp(20px,3vw,32px);">
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--blue);">Added</span>
-            <p style="font-size:14px;opacity:0.8;margin:0;">Original music (three stations, jingles, slogans per station), The Crack in darkness, secret menu, 14 archive finds, Drift as a four-minute painted sequence</p>
-          </div>
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.35;">Removed</span>
-            <p style="font-size:14px;opacity:0.4;margin:0;">Interface labels: the UI felt daunting, removing text worked better than adding tutorials</p>
-          </div>
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.5;">Learned</span>
-            <p style="font-size:14px;opacity:0.75;margin:0;font-style:italic;">The secret hidden in songs was never found in playtesting. Clues had to be redesigned. Less text carries the same information when the game teaches through play.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p3-regolith.png" alt="Prototype 3 — Regolith Prime: radio and panels arriving as the shift unfolds" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Regolith Prime — interface arrives progressively</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p3-crack.png" alt="Prototype 3 — The Crack: dark and bioluminescent, Crack Spores glowing" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Crack — darkness added</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p3-core.png" alt="Prototype 3 — The Core ending: challenge coin, shift recorder, 712m" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Core ending</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p3-drift.png" alt="Prototype 3 — The Drift before the painted sequence: first version" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Drift, first version</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- P4 -->
-      <div>
-        <div style="display:flex;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(12px,2vw,20px);">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;white-space:nowrap;">P4 / 16–26 Nov</p>
-          <h3 style="font-size:clamp(15px,1.6vw,18px);margin:0;font-weight:600;">Can a game interface be designed like a product?</h3>
-        </div>
-        <div style="display:grid;gap:10px;border-left:2px solid var(--border);padding-left:clamp(16px,2.5vw,24px);margin-bottom:clamp(20px,3vw,32px);">
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--blue);">Added</span>
-            <p style="font-size:14px;opacity:0.8;margin:0;">Six mockup directions, full design system (type scale, 4/8px grid, colour tokens, every component in every state), re-skin applied branch by branch</p>
-          </div>
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.35;">Removed</span>
-            <p style="font-size:14px;opacity:0.4;margin:0;">Per-panel visual inconsistency: each section had drifted into its own dialect</p>
-          </div>
-          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.5;">Learned</span>
-            <p style="font-size:14px;opacity:0.75;margin:0;font-style:italic;">One source of truth beats memory. A rule sheet written once, checked against for every new decision, was what made the last week possible.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p4-frenzy.webp" alt="Prototype 4 — Frenzy state at Regolith Prime in the Gunmetal cockpit" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Frenzy — Regolith Prime</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p4-crack.webp" alt="Prototype 4 — The Crack at 531m: bioluminescent, Crack Spores glowing" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Crack — 531m</figcaption>
-          </figure>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- INTERFACE: P4 -->
-    <div id="interface" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
-      <p class="content-label">Interface: Prototype 4</p>
-      <h2>Six directions. One rule sheet. A design system built like a product.</h2>
-      <p>Neutral cold steel, one glow (bioluminescent cyan, cyan means on), amber for warnings. Raised means press, sunken means read. One style per job: nothing gets a look before it has a function. Numbers roll on drums. Labels are backlit: dark when the rover is off, lit during the shift. Parts not yet revealed arrive as ghost frames.</p>
-    </div>
-
-    <!-- DIRECTIONS -->
-    <div class="reveal" style="margin-top:clamp(24px,3vw,40px);">
-      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;padding:0 0;">Six whole-screen explorations before a line of code was touched</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-1-comic.png" alt="Direction 1: Comic ink, hand-drawn control panel feel" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">1. Comic ink</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-2a-instrument.png" alt="Direction 2a: Instrument-grade, Braun hardware, hairline rules" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">2a. Instrument-grade</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-2b-crt.webp" alt="Direction 2b: Retro-futurist CRT, phosphor green on black" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">2b. Retro-futurist CRT</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-2c-editorial.png" alt="Direction 2c: Editorial, Swiss grid, one signal colour" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">2c. Editorial</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-2d-identity.webp" alt="Direction 2d: Identity, Gunmetal — dark navy, bioluminescent cyan, chamfered frames. Chosen." style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">2d. Gunmetal — chosen</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-colours.png" alt="Colour scales: three systems considered (Night shift, Deep shaft, Foundation) with contrast ratios" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Colour scales: three systems, with contrast ratios</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <!-- KEY DESIGN DECISIONS -->
-    <div class="reveal" style="margin-top:clamp(32px,4vw,56px);">
-      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">Key design decisions</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);margin-bottom:clamp(8px,1.5vw,16px);">
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-dosage-sweep.png" alt="Dosage meter as a sweep gauge instrument: five states from balanced to Frenzy and Stillness" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Dosage: sweep gauge direction</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-dosage-cluster.png" alt="Dosage meter as a car instrument cluster with a weighted arc needle — chosen" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Dosage: car cluster direction — chosen</figcaption>
-        </figure>
-      </div>
-      <img src="/images/ex-profundo/ds-shake-hardware.png" alt="Shake and drink keys as hardware: backlit keycap and annunciator push-button, every state, with the live Milk+ menu" style="width:100%;display:block;border-radius:2px;">
-      <p style="font-size:11px;opacity:0.5;margin-top:8px;">Shake key: two hardware directions — backlit keycap and annunciator push-button — with the live Milk+ menu</p>
-    </div>
-
-    <!-- THE RULE SHEET -->
-    <div class="reveal" style="margin-top:clamp(32px,4vw,56px);">
-      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">The design system</p>
-      <img src="/images/ex-profundo/ds-design-system-rules.png" alt="Design system rules: one style per job — name a thing (backlit print), show a value (a readout), press during play (aviation key), press outside play (split push-light)" style="width:100%;display:block;border-radius:2px;">
-      <p style="font-size:11px;opacity:0.5;margin-top:8px;margin-bottom:clamp(12px,2vw,24px);">Rules: one style per job. Written 26 Nov — where an older section disagrees, this one wins.</p>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-design-system-keys.png" alt="Components: panels, keys and readouts in every state, the 4 px grid, the ghost for unrevealed parts" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Panels, keys, readouts — every state</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-colour-tokens.png" alt="Colour tokens: Ink, Panel, Raised, Steel, Text, Faint, Aluminium, Glass, Deck, Fluo, Spore, Amber, Violet, Candy, Doppio, Näsa — with contrast ratios" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Colour tokens with contrast ratios</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <!-- P3 VS P4 -->
-    <div class="reveal" style="margin-top:clamp(32px,4vw,56px);margin-bottom:clamp(56px,8vw,96px);">
-      <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:16px;">Before and after: Prototype 3 vs. Prototype 4</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/p3-regolith.png" alt="Prototype 3 — Regolith Prime: panels arriving progressively as the shift unfolds" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">P3: panels arrive one by one, the interface grows with the shift</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-mockup-2d-identity.webp" alt="Prototype 4 — the Gunmetal cockpit: everything housed in one frame from the start" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">P4: everything housed in the cockpit from the start, parts ghosted until earned</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <!-- REFLECTION -->
-    <div id="reflection" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
-      <p class="content-label">Reflection</p>
-      <h2>What the dev log says</h2>
-      <p>Building a game is a crash course in UX: every rule needs teaching without breaking the fiction. The hint bar is the only white surface in a grey interface. The eye goes there first. Where something sits says how much it matters.</p>
-      <p>The core onboarding rule that emerged: guide, don't freeze. Blocking the drill until the player shook their first drink was extremely frustrating. What worked instead was one important thing at a time, taught where it lives, with small rewards for noticing. The interface arrives bit by bit: nothing shows until it means something.</p>
-      <p>I started deviating from the design system one small decision at a time, until every panel spoke its own dialect. The way back was one source of truth: a rule sheet, one style per job, every new idea checked against it rather than memory. The last week of P4 was spent applying it branch by branch.</p>
-      <p>On the vibecoding side: knowing about pixels, margins and padding comes in handy, and having a grasp of the design DNA is a must. Fast, throwaway mockups looked made in five minutes and broke layouts the game had already solved. Fewer, deeper rounds on the real thing worked better.</p>
-    </div>
-
-    <!-- LINEAGE -->
-    <div id="lineage" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
-      <p class="content-label">Lineage</p>
-      <h2>The games behind the game.</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:clamp(24px,3vw,40px);">
-        <div>
-          <p><strong>Digging downward.</strong> Motherload (XGen Studios, 2004) is the closest ancestor: drilling through Mars, a company behind you, resources and hull to manage. The core loop maps almost directly. Cargo Bridge and the browser games of that era are in here too: systems that reward patience and planning, played in a browser, nothing explained.</p>
-          <p><strong>Dark work and corporate absurdity.</strong> Hardspace: Shipbreaker (Blackbird Interactive, 2022) is the nearest in tone: debt, a company that owns your time, cheerful paperwork around dangerous work. RimWorld (Ludeon Studios, 2018): a simulation that generates its own stories, dry event text, emergent tragedy delivered in the same font as good news.</p>
-          <p><strong>The Drift.</strong> FTL: Faster Than Light (Subset Games, 2012): the moment a run ends and you watch the last systems fail. The Drift is partly from there, an ending that earns its quietness.</p>
+          <div class="l-label">Crude against elegant</div>
+          <p>The hardest thing to calibrate. A clear moodboard, and going back to the games I love, kept it on track. It mirrors the whole universe: crude and kitsch, smart and derp, stylish and hilarious.</p>
         </div>
         <div>
-          <p><strong>Panels and instruments.</strong> Deus Ex: Human Revolution (Eidos-Montréal, 2011) and Crying Suns (Alt Shift, 2019) were on the moodboard from the start: the amber-on-black palette, the instrument-grade panels, the sense of a machine with a philosophy behind it. Duskers (Misfits Attic, 2016): dark derelicts seen only through feeds, the dark of The Crack. Objects in Space (Flat Earth Games, 2019): a flight-deck console as the game, every system a physical control. Signalis (rose-engine, 2022): retro-futurist screens that belong to the world, interface as world-building.</p>
-          <p><strong>The radio.</strong> GTA (Rockstar, from GTA III, 2001) and Fallout (Bethesda, from Fallout 3, 2008) for the concept: a radio with a personality, music that tells you something about the world. Outrun (Sega, 1986) and the Testarocca soundtrack for the feeling: driving music, forward motion, a horizon.</p>
+          <div class="l-label">Fewer, deeper rounds</div>
+          <p>Fast throwaway mockups looked made in five minutes and broke layouts the game had already solved. Working on the real thing in fewer, deeper rounds fixed that.</p>
+        </div>
+        <div>
+          <div class="l-label">Cut to make room</div>
+          <p>Playtests decided what stayed. A rumour no one ever found got redesigned; anything that crowded the screen had to earn its place.</p>
+        </div>
+        <div>
+          <div class="l-label">Vibecoding needs design DNA</div>
+          <p>Knowing pixels, margins and padding comes in handy. Knowing the design's DNA is a must.</p>
         </div>
       </div>
+
+      <h3>Withdrawn by the Foundation</h3>
+
+      <div class="withdrawn">
+        <div><span class="w-bar" tabindex="0">Hyperfocus</span><p>A fifth drink. Cut to give the Milk+ menu and the radio room to breathe.</p></div>
+        <div><span class="w-bar" tabindex="0">The DJ voices</span><p>Three hosts talking between songs. They read as cringe; the music's own changes carried the mood better.</p></div>
+        <div><span class="w-bar" tabindex="0">Jizz+</span><p>Renamed Doppio+. Too vulgar; the line "Doubles, darling" stayed.</p></div>
+        <div><span class="w-bar" tabindex="0">XXX</span><p>An uncensored drink. A lot of new content for a small addition. The black bars stay, for good.</p></div>
+        <div><span class="w-bar" tabindex="0">Energy</span><p>Too close to Strength and Frenzy. New things happen on the secret menu instead.</p></div>
+      </div>
+
+      <h3>How it was made</h3>
+
+      <div class="made">
+        <div>
+          <b>Design, writing, lyrics</b>
+          <p>All game design, interface and visual design, copy and lyrics: me.</p>
+        </div>
+        <div>
+          <b>Code</b>
+          <p>Claude Code — one HTML file of plain JavaScript and canvas. I directed; it typed.</p>
+        </div>
+        <div>
+          <b>Music and voices</b>
+          <p>Songs generated in Suno from my own lyrics. DJ voices made in ElevenLabs, then withdrawn.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">Interaction states may reveal otherwise inaccessible substrate. This is not a recommendation.</p>
+
+      <!-- LINEAGE -->
+      <h3>Lineage</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:clamp(16px,2.5vw,28px);">
+        <div>
+          <p><strong>Digging downward.</strong> Motherload (XGen Studios, 2004) is the closest ancestor: drilling through Mars, resources and hull to manage, a company behind you. The core loop maps almost directly. Cargo Bridge and the browser games of that era are in here too: systems that reward patience and planning, nothing explained.</p>
+          <p><strong>Dark work and corporate absurdity.</strong> Hardspace: Shipbreaker (Blackbird Interactive, 2022): debt, a company that owns your time, cheerful paperwork around dangerous work. RimWorld (Ludeon Studios, 2018): emergent tragedy in the same font as good news. FTL: Faster Than Light (Subset Games, 2012): the moment a run ends and you watch the last systems fail.</p>
+        </div>
+        <div>
+          <p><strong>Panels and instruments.</strong> Deus Ex: Human Revolution (Eidos-Montréal, 2011) and Crying Suns (Alt Shift, 2019): the amber-on-black palette, instrument-grade panels, a machine with a philosophy. Duskers (Misfits Attic, 2016): dark derelicts seen through feeds, the dark of The Crack. Objects in Space (Flat Earth Games, 2019): a flight-deck console as the whole game. Signalis (rose-engine, 2022): interface as world-building.</p>
+          <p><strong>The radio.</strong> GTA and Fallout for the concept: a radio with a personality that tells you something about the world. Outrun (Sega, 1986) and the Testarocca soundtrack for the feeling: driving music, forward motion, a horizon.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- End -->
+    <div class="xp-end">
+      <span class="pb p4">Prototype 4 · playable</span>
+      <h3 style="font-size:clamp(18px,2.5vw,28px);font-weight:700;margin:0;">Dig responsibly.</h3>
+      <p>Play it on itch.io: link coming when the page is public.</p>
     </div>
 
-  </div>
+  </main>
 
   <div class="project-nav">
     <a href="ass2roid" class="project-nav-link prev">
@@ -403,5 +1273,71 @@
   </footer>
 
   <script src="/ripple.js"></script>
+  <script>
+  (() => {
+    // Drift before/after slider
+    const cmp = document.getElementById('cmp');
+    const box = document.getElementById('compare');
+    if (cmp && box) {
+      cmp.addEventListener('input', () => {
+        box.style.setProperty('--x', cmp.value + '%');
+      });
+    }
+
+    // Depth gauge: each section has data-from / data-to depth in metres
+    const gauge   = document.getElementById('gauge');
+    const gRead   = document.getElementById('g-read');
+    const topFill = document.getElementById('topfill');
+    const sections = [...document.querySelectorAll('main > section[id]')];
+    const MAX = 712;
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const mid = innerHeight * 0.45;
+      let depth = 0, drifting = false, activeId = 'surface';
+
+      for (const s of sections) {
+        const r = s.getBoundingClientRect();
+        if (r.top <= mid) {
+          activeId = s.id;
+          if (s.hasAttribute('data-drift')) {
+            drifting = r.bottom > mid;
+            if (drifting) depth = 531;
+            continue;
+          }
+          const from = +(s.dataset.from || 0);
+          const to   = +(s.dataset.to   || from);
+          const k    = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
+          depth = from + (to - from) * k;
+        }
+      }
+
+      if (gauge) {
+        gauge.style.setProperty('--p', (depth / MAX * 100).toFixed(2) + '%');
+        gauge.classList.toggle('drifting', drifting);
+        gauge.querySelectorAll('.g-lbl').forEach(l => {
+          l.classList.toggle('on', l.dataset.for === activeId);
+        });
+      }
+      if (gRead) {
+        gRead.innerHTML = drifting
+          ? 'drift<small></small>'
+          : Math.round(depth) + '<small>m</small>';
+      }
+      if (topFill) {
+        const all = document.documentElement.scrollHeight - innerHeight;
+        topFill.style.width = (all > 0 ? scrollY / all * 100 : 0) + '%';
+      }
+    };
+
+    addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  })();
+  </script>
+
 </body>
 </html>
