@@ -93,51 +93,107 @@
     <div id="process" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
       <p class="content-label">Process</p>
       <h2>Four prototypes. Each one a question answered.</h2>
+    </div>
 
-      <div style="display:grid;gap:clamp(24px,3vw,40px);margin-top:clamp(24px,3vw,40px);">
+    <div class="reveal" style="display:grid;gap:clamp(48px,7vw,88px);margin-top:clamp(32px,4vw,56px);">
 
-        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:start;">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;padding-top:4px;">P1 — 20 Oct</p>
+      <!-- P1 -->
+      <div>
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(16px,2.5vw,28px);">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">P1 — 20 Oct</p>
           <div>
-            <p><strong>Question: does the core feel work?</strong> Built two versions in one evening: a canvas game with arrow-key digging and a click-based DOM version. The playtest settled it immediately. Clicking reduced digging to a button. Moving through actual rock held attention. The dosage meter, Frenzy state and Milk+ mixing were all working by end of day one.</p>
-            <img src="/images/ex-profundo/p1-frenzy.png" alt="Prototype 1 — first Frenzy state: tilted shaft, sealed find opening" style="width:100%;display:block;border-radius:2px;margin-top:16px;">
+            <p style="margin:0 0 8px;"><strong>Does the core feel work?</strong></p>
+            <p style="font-size:14px;opacity:0.75;margin:0;">Built two versions in one evening: arrow-key canvas digging and a click-based DOM version. The playtest settled it immediately: clicking reduced digging to a button, moving through actual rock held attention. The dosage meter, Frenzy and Milk+ mixing were all working by end of day one.</p>
           </div>
         </div>
-
-        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:start;">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;padding-top:4px;">P2 — 21–25 Oct</p>
-          <div>
-            <p><strong>Question: how much can fit in one week?</strong> Three layers, Frenzy, Stillness, the Drift, two endings, a radio and a Field Guide, all in the first itch.io build. 70 commits in. One feature was tried and removed the same day it was added: a tiredness mechanic. It existed mainly so Stamina had something to do. Stamina became a buffer instead, one rule fewer.</p>
-            <img src="/images/ex-profundo/p2-layer-cleared.png" alt="Prototype 2 — layer cleared screen showing the journey across strata" style="width:100%;display:block;border-radius:2px;margin-top:16px;">
-          </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p1-start-screen.png" alt="Prototype 1 — start screen: minimal, the game named, begin shift" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Start screen, day one</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p1-frenzy.png" alt="Prototype 1 — first Frenzy state: shaft tilted, sealed find opening" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">First Frenzy state</figcaption>
+          </figure>
         </div>
-
-        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:start;">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;padding-top:4px;">P3 — 29 Oct – 15 Nov</p>
-          <div>
-            <p><strong>Question: does the world hold up?</strong> Real sound: three stations, original music, one jingle and one slogan per station. The Crack in darkness. A secret menu hidden in songs and graffiti. Fourteen archive finds, researched at an archaeometry conference: catalogue number, measuring tool in the photo, a close-up where there is detail worth seeing. The Drift went from a 30-second grey box to a four-minute painted sequence timed to the song's own clock.</p>
-            <p style="font-size:13px;opacity:0.6;margin-top:8px;">Playtest: the interface felt daunting, so I removed text rather than adding it. A secret was never found, so its clues were redesigned.</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);margin-top:16px;">
-              <figure style="margin:0;">
-                <img src="/images/ex-profundo/p3-core.png" alt="Prototype 3 — The Core ending: challenge coin, shift recorder, 712m" style="width:100%;display:block;border-radius:2px;">
-                <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Core ending</figcaption>
-              </figure>
-              <figure style="margin:0;">
-                <img src="/images/ex-profundo/p3-drift.png" alt="Prototype 3 — the Drift before the painted sequence" style="width:100%;display:block;border-radius:2px;">
-                <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Drift, first version</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:180px 1fr;gap:clamp(16px,2.5vw,32px);align-items:start;">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;padding-top:4px;">P4 — 16–26 Nov</p>
-          <div>
-            <p><strong>Question: can a game interface be designed like a product?</strong> Six whole-screen mockup directions explored before a line of code was touched. Gunmetal won. Then a full design system: type scale, 4/8 grid, colour tokens, every component in every state. The re-skin came last, branch by branch, checked against the rule sheet rather than memory. A full playtest run measured 14 minutes.</p>
-          </div>
-        </div>
-
       </div>
+
+      <!-- P2 -->
+      <div>
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(16px,2.5vw,28px);">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">P2 — 21–25 Oct</p>
+          <div>
+            <p style="margin:0 0 8px;"><strong>How much can fit in one week?</strong></p>
+            <p style="font-size:14px;opacity:0.75;margin:0;">Three layers, Frenzy, Stillness, the Drift, two endings, a radio and a Field Guide — all in the first itch.io build. 70 commits in. Tiredness was tried and removed the same day: it existed so Stamina had something to do. Stamina became a buffer instead, one rule fewer.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p2-layer-cleared.png" alt="Prototype 2 — layer cleared: strata progress shown, journey to Layer 2" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Layer cleared screen — strata navigation added</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p2-stillness.png" alt="Prototype 2 — Stillness state: colours drained to violet, everything slowed" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Stillness state — added this prototype</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- P3 -->
+      <div>
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(16px,2.5vw,28px);">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">P3 — 29 Oct – 15 Nov</p>
+          <div>
+            <p style="margin:0 0 8px;"><strong>Does the world hold up?</strong></p>
+            <p style="font-size:14px;opacity:0.75;margin:0;">Real sound: three stations, original music, one jingle and one slogan per station. The Crack in full darkness. A secret menu hidden in songs and graffiti. Fourteen archive finds, researched at an archaeometry conference. The Drift went from a 30-second grey box to a four-minute painted sequence timed to the song.</p>
+            <p style="font-size:13px;opacity:0.5;margin-top:8px;">Playtest: the interface felt daunting — I removed text rather than adding it. A secret was never found, so its clues were redesigned.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p3-regolith.png" alt="Prototype 3 — Regolith Prime: radio and panels arriving as the shift unfolds" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Regolith Prime — interface arrives progressively</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p3-crack.png" alt="Prototype 3 — The Crack: dark and bioluminescent, Crack Spores glowing" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Crack — darkness and bioluminescence added</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p3-core.png" alt="Prototype 3 — The Core ending: challenge coin, shift recorder, 712m" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Core ending</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p3-drift.png" alt="Prototype 3 — The Drift before the painted sequence: first version" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Drift, first version</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- P4 -->
+      <div>
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(16px,2.5vw,28px);">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">P4 — 16–26 Nov</p>
+          <div>
+            <p style="margin:0 0 8px;"><strong>Can a game interface be designed like a product?</strong></p>
+            <p style="font-size:14px;opacity:0.75;margin:0;">Six whole-screen mockup directions before a line of code was touched. Gunmetal won. Full design system: type scale, 4/8 grid, colour tokens, every component in every state. The re-skin came last, branch by branch, checked against the rule sheet rather than memory. A full playtest run measured 14 minutes.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p4-frenzy.webp" alt="Prototype 4 — Frenzy state at Regolith Prime in the Gunmetal cockpit" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Frenzy — Regolith Prime</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p4-crack.webp" alt="Prototype 4 — The Crack at 531m: bioluminescent, Crack Spores glowing" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Crack — 531m</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p4-drift.webp" alt="Prototype 4 — The Drift: contact lost, the Rock behind you" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Drift</figcaption>
+          </figure>
+        </div>
+      </div>
+
     </div>
 
     <!-- THE GAME -->
