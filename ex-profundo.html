@@ -488,41 +488,9 @@
     .p-card .p-link { font-size: 12px; letter-spacing: .06em; text-decoration: none; color: var(--c); }
     .p-card .p-link:hover { text-decoration: underline; }
 
-    /* ---- Surface / hero ---- */
-    .surface { padding-top: 72px; }
-    .surface .s-cat {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: .5;
-      margin-bottom: 12px;
-    }
-    .surface h1 {
-      font-size: clamp(32px, 6vw, 72px);
-      font-weight: 700;
-      line-height: 1.0;
-      letter-spacing: -.01em;
-      margin: 0 0 16px;
-    }
-    .surface .lede {
-      font-size: clamp(18px, 2.4vw, 24px);
-      font-weight: 500;
-      max-width: 36ch;
-      line-height: 1.4;
-      margin-bottom: clamp(16px, 3vw, 32px);
-    }
-    .surface .hero-img {
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: clamp(20px, 3vw, 36px);
-    }
-    .surface .hero-img img { display: block; width: 100%; height: auto; }
-    .surface .say {
-      font-size: 17px;
-      line-height: 1.65;
-      max-width: 64ch;
-      margin-top: clamp(16px, 2.5vw, 28px);
-    }
+    /* ---- Hero image ---- */
+    .hero-img { border-radius: 4px; overflow: hidden; margin-bottom: clamp(20px,3vw,36px); }
+    .hero-img img { display: block; width: 100%; height: auto; }
 
     /* ---- End section ---- */
     .xp-end {
@@ -556,16 +524,33 @@
     <span class="current">ASS2ROID: Ex Profundo</span>
   </div>
 
-  <main class="xp-wrap">
+  <div class="project-hero">
+    <p class="project-category reveal">Game Design &amp; Development · 2026</p>
+    <h1 class="reveal reveal-d1">ASS2ROID: Ex Profundo</h1>
+    <p class="project-tagline reveal reveal-d2">A browser game about digging into Korova Rock, drinking suspicious protein shakes, and the paperwork around both.</p>
+    <div class="project-meta reveal reveal-d3">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">Solo Designer &amp; Developer</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tools</span>
+        <span class="meta-value">Plain JavaScript &amp; Canvas, Claude Code, Adobe Illustrator, Suno, ElevenLabs</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Platform</span>
+        <span class="meta-value">itch.io</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Year</span>
+        <span class="meta-value">2026</span>
+      </div>
+    </div>
+  </div>
 
-    <!-- ============================================================
-         SURFACE
-         ============================================================ -->
-    <section class="surface" id="surface" data-from="0" data-to="0">
-      <p class="s-cat">Case study · Game design &amp; development · Oct–Dec 2026</p>
-      <h1>ASS2ROID:<br>Ex Profundo</h1>
-      <p class="lede">A browser game about digging into Korova Rock, drinking suspicious protein shakes, and the paperwork around both.</p>
+  <div class="project-content" id="surface">
 
+    <div class="reveal">
       <div class="hero-img">
         <div class="plate">
           <img src="/images/ex-profundo/p4-crack.webp"
@@ -574,7 +559,9 @@
           <span class="pb p4">Prototype 4</span>
         </div>
       </div>
+    </div>
 
+    <div class="content-block reveal">
       <div class="recorder" role="list" aria-label="The shift, in numbers">
         <div role="listitem"><b>6</b><span>weeks, idea to cockpit</span></div>
         <div role="listitem"><b>4</b><span>prototypes, all playable</span></div>
@@ -582,9 +569,8 @@
         <div role="listitem"><b>14:00</b><span>minutes, a full run</span></div>
         <div role="listitem"><b>0</b><span>lyrics written by AI</span></div>
       </div>
-
-      <p class="say">You are a prospector on Korova Rock. Dig through four strata with the arrow keys, pick up ingredients, mix Milk+ energy drinks at the shake station. Each drink pushes a dosage meter toward Frenzy or Stillness, multiplied by how fast you drink. Frenzy doubles digging power. Stillness doubles every find. Sealed finds only open in altered states. The drill only works while the radio plays. The game can't be lost: a broken drill leaves a slower pickaxe and a tape deck.</p>
-    </section>
+      <p>You are a prospector on Korova Rock. Dig through four strata with the arrow keys, pick up ingredients, mix Milk+ energy drinks at the shake station. Each drink pushes a dosage meter toward Frenzy or Stillness, multiplied by how fast you drink. Frenzy doubles digging power. Stillness doubles every find. Sealed finds only open in altered states. The drill only works while the radio plays. The game can't be lost: a broken drill leaves a slower pickaxe and a tape deck.</p>
+    </div>
 
     <!-- ============================================================
          TIMELINE
@@ -1157,7 +1143,7 @@
       <p>Play it on itch.io: link coming when the page is public.</p>
     </div>
 
-  </main>
+  </div>
 
   <div class="project-nav">
     <a href="ass2roid" class="project-nav-link prev">
