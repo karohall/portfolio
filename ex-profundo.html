@@ -65,8 +65,8 @@
 
   <nav class="page-nav" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0 clamp(24px,8vw,160px);display:flex;gap:clamp(16px,3vw,40px);overflow-x:auto;scrollbar-width:none;white-space:nowrap;">
     <a href="#overview" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Overview</a>
-    <a href="#process" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Process</a>
     <a href="#game" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">The game</a>
+    <a href="#process" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Process</a>
     <a href="#interface" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Interface: P4</a>
     <a href="#reflection" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Reflection</a>
     <a href="#lineage" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Lineage</a>
@@ -89,143 +89,21 @@
       <p>Started 20 October 2026. Four prototypes in about six weeks, ~450 commits. The goal was to prove that I can both build a game and design a coherent, documented interface for it.</p>
     </div>
 
-    <!-- PROCESS -->
-    <div id="process" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
-      <p class="content-label">Process</p>
-      <h2>Four prototypes. Each one a question answered.</h2>
-    </div>
-
-    <div class="reveal" style="display:grid;gap:clamp(48px,7vw,88px);margin-top:clamp(32px,4vw,56px);">
-
-      <!-- P1 -->
-      <div>
-        <div style="display:grid;grid-template-columns:140px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(16px,2.5vw,28px);">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">P1 — 20 Oct</p>
-          <div>
-            <p style="margin:0 0 8px;"><strong>Does the core feel work?</strong></p>
-            <p style="font-size:14px;opacity:0.75;margin:0;">Built two versions in one evening: arrow-key canvas digging and a click-based DOM version. The playtest settled it immediately: clicking reduced digging to a button, moving through actual rock held attention. The dosage meter, Frenzy and Milk+ mixing were all working by end of day one.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p1-start-screen.png" alt="Prototype 1 — start screen: minimal, the game named, begin shift" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Start screen, day one</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p1-frenzy.png" alt="Prototype 1 — first Frenzy state: shaft tilted, sealed find opening" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">First Frenzy state</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- P2 -->
-      <div>
-        <div style="display:grid;grid-template-columns:140px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(16px,2.5vw,28px);">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">P2 — 21–25 Oct</p>
-          <div>
-            <p style="margin:0 0 8px;"><strong>How much can fit in one week?</strong></p>
-            <p style="font-size:14px;opacity:0.75;margin:0;">Three layers, Frenzy, Stillness, the Drift, two endings, a radio and a Field Guide — all in the first itch.io build. 70 commits in. Tiredness was tried and removed the same day: it existed so Stamina had something to do. Stamina became a buffer instead, one rule fewer.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p2-layer-cleared.png" alt="Prototype 2 — layer cleared: strata progress shown, journey to Layer 2" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Layer cleared screen — strata navigation added</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p2-stillness.png" alt="Prototype 2 — Stillness state: colours drained to violet, everything slowed" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Stillness state — added this prototype</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- P3 -->
-      <div>
-        <div style="display:grid;grid-template-columns:140px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(16px,2.5vw,28px);">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">P3 — 29 Oct – 15 Nov</p>
-          <div>
-            <p style="margin:0 0 8px;"><strong>Does the world hold up?</strong></p>
-            <p style="font-size:14px;opacity:0.75;margin:0;">Real sound: three stations, original music, one jingle and one slogan per station. The Crack in full darkness. A secret menu hidden in songs and graffiti. Fourteen archive finds, researched at an archaeometry conference. The Drift went from a 30-second grey box to a four-minute painted sequence timed to the song.</p>
-            <p style="font-size:13px;opacity:0.5;margin-top:8px;">Playtest: the interface felt daunting — I removed text rather than adding it. A secret was never found, so its clues were redesigned.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p3-regolith.png" alt="Prototype 3 — Regolith Prime: radio and panels arriving as the shift unfolds" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Regolith Prime — interface arrives progressively</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p3-crack.png" alt="Prototype 3 — The Crack: dark and bioluminescent, Crack Spores glowing" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Crack — darkness and bioluminescence added</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p3-core.png" alt="Prototype 3 — The Core ending: challenge coin, shift recorder, 712m" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Core ending</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p3-drift.png" alt="Prototype 3 — The Drift before the painted sequence: first version" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Drift, first version</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- P4 -->
-      <div>
-        <div style="display:grid;grid-template-columns:140px 1fr;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(16px,2.5vw,28px);">
-          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;">P4 — 16–26 Nov</p>
-          <div>
-            <p style="margin:0 0 8px;"><strong>Can a game interface be designed like a product?</strong></p>
-            <p style="font-size:14px;opacity:0.75;margin:0;">Six whole-screen mockup directions before a line of code was touched. Gunmetal won. Full design system: type scale, 4/8 grid, colour tokens, every component in every state. The re-skin came last, branch by branch, checked against the rule sheet rather than memory. A full playtest run measured 14 minutes.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(8px,1.5vw,16px);">
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p4-frenzy.webp" alt="Prototype 4 — Frenzy state at Regolith Prime in the Gunmetal cockpit" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Frenzy — Regolith Prime</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p4-crack.webp" alt="Prototype 4 — The Crack at 531m: bioluminescent, Crack Spores glowing" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Crack — 531m</figcaption>
-          </figure>
-          <figure style="margin:0;">
-            <img src="/images/ex-profundo/p4-drift.webp" alt="Prototype 4 — The Drift: contact lost, the Rock behind you" style="width:100%;display:block;border-radius:2px;">
-            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Drift</figcaption>
-          </figure>
-        </div>
-      </div>
-
-    </div>
-
     <!-- THE GAME -->
-    <div id="game" class="reveal" style="display:grid;gap:clamp(32px,5vw,64px);margin-top:clamp(56px,8vw,96px);margin-bottom:clamp(56px,8vw,96px);">
-
-      <div style="border-left:2px solid var(--blue);padding-left:clamp(20px,3vw,40px);">
-        <p style="font-size:12px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">The core loop</p>
-        <h2 style="font-size:clamp(18px,2.2vw,24px);margin-bottom:20px;">Dig, mix, drink, go deeper. The radio has to be on for any of it to work.</h2>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;">
-          <div class="content-block" style="margin-bottom:0;">
-            <p>The game can't be lost. A broken drill takes the radio with it, leaving a battery-powered tape and a slower pickaxe. The stakes are in what you find and how well you dig, never in losing the run.</p>
-            <p><strong>Milk+ comes in four drinks</strong>, mixed from ingredients found in the rock: Strength (dig harder), Calm (settle), Stamina (everything lasts longer) and Recovery (mend the drill). You shake a bottle, then drink it. Secret recipes are hidden in songs and graffiti, and you piece them together across a playthrough.</p>
-            <p>Three radio stations, each with a gameplay perk: The Pump Zone (you dig faster), Disco Gravitas (mixing is quicker), Void FM (a mood, except in The Crack, where it gives night vision). All songs are original. The stations have slogans and jingles but no DJ voice — the music itself carries the personality.</p>
-          </div>
+    <div id="game" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
+      <p class="content-label">The game</p>
+      <h2>Dig through five strata, mix Milk+, go deeper. The radio has to be on.</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;margin-top:clamp(24px,3vw,40px);">
+        <div>
+          <p><strong>Core loop:</strong> you dig with the arrow keys, pick up ingredients and mix Milk+ energy drinks at the shake station. Movement is the mechanic. The game can't be lost: a broken drill leaves a slower pickaxe and a tape deck.</p>
+          <p><strong>Dosage:</strong> each drink pushes a balance meter toward Frenzy or Stillness, multiplied by how quickly you drink (×1, ×1.5, ×2, ×3). Frenzy doubles digging power and tilts the screen. Stillness slows everything and doubles every find. Sealed finds only open in altered states.</p>
+          <p><strong>Radio:</strong> three stations, original music, one jingle and slogan each. The Pump Zone speeds up digging, Disco Gravitas speeds up mixing, Void FM gives night vision in The Crack. No DJ voice: the music carries the personality.</p>
+        </div>
+        <div style="display:grid;gap:clamp(8px,1.5vw,16px);">
           <img src="/images/ex-profundo/ds-shake-keys.png" alt="Shake and drink keys: backlit keycap in every state, the Milk+ menu live beside it" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/ex-profundo/ds-dosage-cluster-2.png" alt="Dosage meter: all five states shown — balanced through Frenzy and Stillness" style="width:100%;display:block;border-radius:2px;">
         </div>
       </div>
-
-      <div style="border-left:2px solid var(--blue);padding-left:clamp(20px,3vw,40px);">
-        <p style="font-size:12px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin-bottom:8px;">The dosage meter</p>
-        <h2 style="font-size:clamp(18px,2.2vw,24px);margin-bottom:20px;">Drinking slowly is safe. Quick drinks tip you over.</h2>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;">
-          <div class="content-block" style="margin-bottom:0;">
-            <p>Every drink pushes a balance meter toward Frenzy or Stillness. The push is multiplied by how many drinks you have had in the last 20 seconds: ×1, ×1.5, ×2, ×3.</p>
-            <p><strong>Frenzy:</strong> the screen tilts, digging power doubles and the drill rattles samples loose. It also wears the drill down until it breaks.</p>
-            <p><strong>Stillness:</strong> everything slows, colours drain to violet and every find comes out twice. Frenzy gets you deep. Stillness makes you rich.</p>
-            <p>Sealed finds in the rock only open in Frenzy or Stillness. They are artefacts for the Kroeber Foundation's archive, "recovered under conditions the Kroeber Foundation does not endorse."</p>
-          </div>
-          <img src="/images/ex-profundo/ds-dosage-cluster-2.png" alt="Dosage meter: all five states shown full-width — balanced through Frenzy and Stillness" style="width:100%;display:block;border-radius:2px;">
-        </div>
-      </div>
-
     </div>
 
     <div class="pull-quote reveal">
@@ -246,6 +124,152 @@
           <figcaption style="font-size:11px;opacity:0.5;margin-top:8px;">Planets, moons and celestial events. Watercolour painted assets alongside code-only ones (the stars, the UFO). Easter eggs and a high nerd index.</figcaption>
         </figure>
       </div>
+    </div>
+
+    <!-- PROCESS -->
+    <div id="process" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
+      <p class="content-label">Process</p>
+      <h2>Four prototypes. 450 commits. Six weeks.</h2>
+    </div>
+
+    <div class="reveal" style="display:grid;gap:clamp(48px,7vw,88px);margin-top:clamp(32px,4vw,56px);">
+
+      <!-- P1 -->
+      <div>
+        <div style="display:flex;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(12px,2vw,20px);">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;white-space:nowrap;">P1 / 20 Oct</p>
+          <h3 style="font-size:clamp(15px,1.6vw,18px);margin:0;font-weight:600;">Does the core feel work?</h3>
+        </div>
+        <div style="display:grid;gap:10px;border-left:2px solid var(--border);padding-left:clamp(16px,2.5vw,24px);margin-bottom:clamp(20px,3vw,32px);">
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--blue);">Added</span>
+            <p style="font-size:14px;opacity:0.8;margin:0;">Arrow-key canvas digging, dosage meter, Frenzy state, Milk+ with four drink types — all working by end of day one</p>
+          </div>
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.35;">Removed</span>
+            <p style="font-size:14px;opacity:0.4;margin:0;text-decoration:line-through;">Click-based DOM version</p>
+          </div>
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.5;">Learned</span>
+            <p style="font-size:14px;opacity:0.75;margin:0;font-style:italic;">Clicking reduced digging to a button press. Moving through actual rock held attention. The core feel works.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p1-start-screen.png" alt="Prototype 1 — start screen: minimal, the game named, begin shift" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Start screen, day one</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p1-frenzy.png" alt="Prototype 1 — first Frenzy state: shaft tilted, sealed find opening" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">First Frenzy state</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- P2 -->
+      <div>
+        <div style="display:flex;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(12px,2vw,20px);">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;white-space:nowrap;">P2 / 21–25 Oct</p>
+          <h3 style="font-size:clamp(15px,1.6vw,18px);margin:0;font-weight:600;">How much can fit in one week?</h3>
+        </div>
+        <div style="display:grid;gap:10px;border-left:2px solid var(--border);padding-left:clamp(16px,2.5vw,24px);margin-bottom:clamp(20px,3vw,32px);">
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--blue);">Added</span>
+            <p style="font-size:14px;opacity:0.8;margin:0;">Three strata, Stillness state, the Drift, two endings, radio and Field Guide — first itch.io build, 70 commits</p>
+          </div>
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.35;">Removed</span>
+            <p style="font-size:14px;opacity:0.4;margin:0;text-decoration:line-through;">Tiredness mechanic: existed only to give Stamina a purpose</p>
+          </div>
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.5;">Learned</span>
+            <p style="font-size:14px;opacity:0.75;margin:0;font-style:italic;">Stamina works better as a buffer than a resource to manage. One rule fewer.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p2-layer-cleared.png" alt="Prototype 2 — layer cleared: strata progress shown, journey to Layer 2" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Layer cleared screen — strata navigation added</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p2-stillness.png" alt="Prototype 2 — Stillness state: colours drained to violet, everything slowed" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Stillness state — added this prototype</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- P3 -->
+      <div>
+        <div style="display:flex;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(12px,2vw,20px);">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;white-space:nowrap;">P3 / 29 Oct – 15 Nov</p>
+          <h3 style="font-size:clamp(15px,1.6vw,18px);margin:0;font-weight:600;">Does the world hold up?</h3>
+        </div>
+        <div style="display:grid;gap:10px;border-left:2px solid var(--border);padding-left:clamp(16px,2.5vw,24px);margin-bottom:clamp(20px,3vw,32px);">
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--blue);">Added</span>
+            <p style="font-size:14px;opacity:0.8;margin:0;">Original music (three stations, jingles, slogans per station), The Crack in darkness, secret menu, 14 archive finds, Drift as a four-minute painted sequence</p>
+          </div>
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.35;">Removed</span>
+            <p style="font-size:14px;opacity:0.4;margin:0;text-decoration:line-through;">Interface labels: the UI felt daunting, removing text worked better than adding tutorials</p>
+          </div>
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.5;">Learned</span>
+            <p style="font-size:14px;opacity:0.75;margin:0;font-style:italic;">The secret hidden in songs was never found in playtesting. Clues had to be redesigned. Less text carries the same information when the game teaches through play.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p3-regolith.png" alt="Prototype 3 — Regolith Prime: radio and panels arriving as the shift unfolds" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Regolith Prime — interface arrives progressively</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p3-crack.png" alt="Prototype 3 — The Crack: dark and bioluminescent, Crack Spores glowing" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Crack — darkness added</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p3-core.png" alt="Prototype 3 — The Core ending: challenge coin, shift recorder, 712m" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Core ending</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p3-drift.png" alt="Prototype 3 — The Drift before the painted sequence: first version" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Drift, first version</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- P4 -->
+      <div>
+        <div style="display:flex;gap:clamp(16px,2.5vw,32px);align-items:baseline;margin-bottom:clamp(12px,2vw,20px);">
+          <p style="font-size:11px;letter-spacing:0.08em;opacity:0.5;text-transform:uppercase;margin:0;white-space:nowrap;">P4 / 16–26 Nov</p>
+          <h3 style="font-size:clamp(15px,1.6vw,18px);margin:0;font-weight:600;">Can a game interface be designed like a product?</h3>
+        </div>
+        <div style="display:grid;gap:10px;border-left:2px solid var(--border);padding-left:clamp(16px,2.5vw,24px);margin-bottom:clamp(20px,3vw,32px);">
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--blue);">Added</span>
+            <p style="font-size:14px;opacity:0.8;margin:0;">Six mockup directions, full design system (type scale, 4/8px grid, colour tokens, every component in every state), re-skin applied branch by branch</p>
+          </div>
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.35;">Removed</span>
+            <p style="font-size:14px;opacity:0.4;margin:0;text-decoration:line-through;">Per-panel visual inconsistency: each section had drifted into its own dialect</p>
+          </div>
+          <div style="display:grid;grid-template-columns:68px 1fr;gap:clamp(12px,2vw,20px);align-items:baseline;">
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;opacity:0.5;">Learned</span>
+            <p style="font-size:14px;opacity:0.75;margin:0;font-style:italic;">One source of truth beats memory. A rule sheet written once, checked against for every new decision, was what made the last week possible.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p4-frenzy.webp" alt="Prototype 4 — Frenzy state at Regolith Prime in the Gunmetal cockpit" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Frenzy — Regolith Prime</figcaption>
+          </figure>
+          <figure style="margin:0;">
+            <img src="/images/ex-profundo/p4-crack.webp" alt="Prototype 4 — The Crack at 531m: bioluminescent, Crack Spores glowing" style="width:100%;display:block;border-radius:2px;">
+            <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">The Crack — 531m</figcaption>
+          </figure>
+        </div>
+      </div>
+
     </div>
 
     <!-- INTERFACE: P4 -->
