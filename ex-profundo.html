@@ -63,11 +63,21 @@
     </div>
   </div>
 
+  <nav class="page-nav" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0 clamp(24px,8vw,160px);display:flex;gap:clamp(16px,3vw,40px);overflow-x:auto;scrollbar-width:none;white-space:nowrap;">
+    <a href="#game" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">The game</a>
+    <a href="#process" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Process</a>
+    <a href="#interface" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Interface: P4</a>
+    <a href="#reflection" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Reflection</a>
+    <a href="#lineage" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:16px 0;border-bottom:2px solid transparent;flex-shrink:0;">Lineage</a>
+  </nav>
+
   <div class="project-content">
 
-    <div class="content-grid reveal" style="align-items:start;margin-bottom:clamp(40px,6vw,72px);">
-      <img src="/images/ex-profundo/ds-world-screens.png" alt="ASS2ROID: Ex Profundo — start screen and layer cleared screen in the Prototype 4 cockpit" style="width:100%;border-radius:2px;">
-      <img src="/images/ex-profundo/ds-mockup-2d-identity.webp" alt="ASS2ROID: Ex Profundo — the Identity direction: dark, bioluminescent, chamfered frames" style="width:100%;border-radius:2px;">
+    <div id="game" class="reveal" style="margin-bottom:clamp(40px,6vw,72px);padding-top:clamp(40px,6vw,72px);">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,16px);">
+        <img src="/images/ex-profundo/p4-frenzy.webp" alt="ASS2ROID: Ex Profundo — Frenzy state at Regolith Prime, screen tilted, digging power doubled" style="width:100%;border-radius:2px;display:block;">
+        <img src="/images/ex-profundo/p4-crack.webp" alt="ASS2ROID: Ex Profundo — The Crack at 531m: bioluminescent, Crack Spores glowing" style="width:100%;border-radius:2px;display:block;">
+      </div>
     </div>
 
     <div class="content-block reveal">
@@ -105,7 +115,7 @@
             <p><strong>Stillness:</strong> everything slows, the colours drain to violet and the drill is so precise that every find comes out twice. Frenzy gets you deep. Stillness makes you rich.</p>
             <p>Sealed finds in the rock only give way in Frenzy or Stillness. They are artefacts for the Kroeber Foundation's archive, "recovered under conditions the Kroeber Foundation does not endorse."</p>
           </div>
-          <img src="/images/ex-profundo/p4-frenzy.webp" alt="ASS2ROID: Ex Profundo — Frenzy state at Regolith Prime, screen tilted, digging power doubled" style="width:100%;display:block;border-radius:2px;">
+          <img src="/images/ex-profundo/ds-dosage-cluster-2.png" alt="ASS2ROID dosage meter: all five states shown full-width — balanced, half-way to Frenzy, full Frenzy, half-way to Stillness, full Stillness" style="width:100%;display:block;border-radius:2px;">
         </div>
       </div>
 
@@ -197,7 +207,7 @@
     </div>
 
     <!-- PROCESS: FOUR PROTOTYPES -->
-    <div class="content-block reveal" style="margin-top:clamp(56px,8vw,96px);">
+    <div id="process" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
       <p class="content-label">Process</p>
       <h2>Four prototypes in six weeks.</h2>
 
@@ -251,7 +261,7 @@
 
     <!-- DESIGN SYSTEM DOCUMENTATION -->
 
-    <div class="content-block reveal" style="margin-top:clamp(56px,8vw,96px);">
+    <div id="interface" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
       <p class="content-label">Interface: Prototype 4</p>
       <h2>The design system.</h2>
       <p>Neutral cold steel, one glow colour for act now (bioluminescent cyan), amber for warnings and guidance. Type is Chakra Petch for titles and numbers, Inter for sentences, IBM Plex Sans for what is printed or lit on the machine. Nothing under 12 px, except keycap letters and map tiles.</p>
@@ -329,19 +339,15 @@
           <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Side walls in the full mining window</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-world-screens.png" alt="Screens: start screen and layer cleared, every screen in the Gunmetal system" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Screens: start and layer cleared</figcaption>
+          <img src="/images/ex-profundo/ds-world-screens.png" alt="Start screen and layer cleared: each screen full-size over the layer it belongs to, with the depth gauge on the side" style="width:100%;display:block;border-radius:2px;">
+          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Start and layer cleared screens</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="/images/ex-profundo/ds-world-nasa.png" alt="Näsa's chrome capsule dropping into the mining window, and the archive photo overlay with its card" style="width:100%;display:block;border-radius:2px;">
-          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Näsa's capsule and the archive overlay</figcaption>
+          <img src="/images/ex-profundo/ds-world-archive.png" alt="Archive photo in the game: Hand stencils KR-1 D 0006, pigment still glowing, one clear way out" style="width:100%;display:block;border-radius:2px;">
+          <figcaption style="font-size:11px;opacity:0.5;margin-top:6px;">Archive photo: the find, its card, one clear way out</figcaption>
         </figure>
       </div>
 
-      <div style="margin-top:clamp(8px,1.5vw,16px);">
-        <img src="/images/ex-profundo/ds-world-archive.png" alt="Archive photo in the game: Hand stencils, KR-1 D 0006, pigment still glowing, one clear way out" style="width:100%;display:block;border-radius:2px;">
-        <p style="font-size:11px;opacity:0.5;margin-top:8px;">Archive photo: the find, its card, one clear way out</p>
-      </div>
     </div>
 
     <!-- GROUP 4: INSTRUMENTS -->
@@ -423,7 +429,7 @@
     </div>
 
     <!-- REFLECTION -->
-    <div class="content-block reveal" style="margin-top:clamp(56px,8vw,96px);">
+    <div id="reflection" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
       <p class="content-label">Reflection</p>
       <h2>What the dev log says</h2>
       <p>Building a game is a crash course in UX: you have to work out recurring solutions for how to teach the player the rules, and every rule needs teaching without breaking the fiction. The hint bar is the only white surface in a grey interface. The eye goes there first. Where something sits says how much it matters.</p>
@@ -435,7 +441,7 @@
     </div>
 
     <!-- LINEAGE -->
-    <div class="content-block reveal" style="margin-top:clamp(56px,8vw,96px);">
+    <div id="lineage" class="content-block wide reveal" style="margin-top:clamp(56px,8vw,96px);">
       <p class="content-label">Lineage</p>
       <h2>The games behind the game.</h2>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:clamp(24px,3vw,40px);">
